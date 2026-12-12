@@ -61,11 +61,11 @@ describe("BookDialog component", () => {
     wrap(<BookDialog event={baseEvent} open={true} onOpenChange={() => {}} />);
 
     expect(screen.getByTestId("ticket-count")).toHaveTextContent("1");
-    expect(screen.getByText(/₹1,500/)).toBeInTheDocument();
+    expect(screen.getByText("₹1,500.00")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /More tickets/i }));
     expect(screen.getByTestId("ticket-count")).toHaveTextContent("2");
-    expect(screen.getByText(/₹3,000/)).toBeInTheDocument();
+    expect(screen.getByText("₹3,000.00")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Fewer tickets/i }));
     expect(screen.getByTestId("ticket-count")).toHaveTextContent("1");
@@ -77,7 +77,7 @@ describe("EventFilters component", () => {
     const onChange = vi.fn();
     wrap(<EventFilters value={{}} onChange={onChange} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /Concerts/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Concert$/i }));
     expect(onChange).toHaveBeenCalledWith({ category: "concert" });
   });
 });

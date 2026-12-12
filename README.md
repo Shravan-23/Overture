@@ -111,7 +111,7 @@ npm run lint
 
 ## Test Report
 
-The latest full test suite passed **39 of 39 tests** (34 backend unit & Supertest API integration tests + 5 frontend component & routing tests). See [test-report.txt](./test-report.txt) for the full verbose output.
+The latest full test suite passed **48 of 48 tests** (34 backend unit & Supertest API integration tests + 14 frontend component, media & routing tests). See [test-report.txt](./test-report.txt) for the full verbose output.
 
 ## Screenshots
 
@@ -125,3 +125,4 @@ _Add screenshots of the event dashboard, booking modal, My Bookings page, and Ad
   - Practiced TDD by generating unit and Supertest integration test cases for business rules (unique event codes, whole-number ticket counts, past-event rejection, ownership-checked cancellation, and admin authorization) before wiring up the Express services.
   - Migrated and structured the React + Tailwind CSS frontend SPA, typed API client, and responsive booking/admin views.
 - **Reflection:** AI significantly accelerated boilerplate setup, TypeScript type alignment between backend and frontend, and edge-case test generation. Every generated business rule, SQL transaction, and authorization check was reviewed and verified against the automated test suite and live API checks.
+
