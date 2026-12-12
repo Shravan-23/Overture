@@ -1,0 +1,191 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-primary-glow: var(--primary-glow);
+  --color-success: var(--success);
+  --color-cat-concert: var(--cat-concert);
+  --color-cat-conference: var(--cat-conference);
+  --color-cat-sports: var(--cat-sports);
+  --color-cat-theatre: var(--cat-theatre);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-muted: var(--brand-muted);
+  --color-image-shade: var(--image-shade);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Peacock-green brand, crisp neutral surfaces, restrained brass detail. */
+  --background: oklch(0.975 0.003 180);
+  --foreground: oklch(0.245 0.025 185);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.39 0.07 185);
+  --primary-foreground: oklch(0.99 0.004 175);
+  --primary-glow: oklch(0.47 0.075 179);
+  --secondary: oklch(0.93 0.017 179);
+  --secondary-foreground: oklch(0.32 0.05 185);
+  --muted: oklch(0.95 0.004 180);
+  --muted-foreground: oklch(0.49 0.018 185);
+  --accent: oklch(0.82 0.105 85);
+  --accent-foreground: oklch(0.2 0.035 80);
+  --destructive: oklch(0.53 0.18 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.43 0.11 153);
+  --border: oklch(0.89 0.008 180);
+  --input: oklch(0.82 0.012 180);
+  --ring: var(--primary);
+  --cat-concert: oklch(0.47 0.1 75);
+  --cat-conference: oklch(0.46 0.085 230);
+  --cat-sports: oklch(0.43 0.11 152);
+  --cat-theatre: oklch(0.5 0.12 30);
+  --brand: oklch(0.24 0.047 185);
+  --brand-foreground: oklch(0.99 0.003 180);
+  --brand-muted: oklch(0.83 0.025 175);
+  --image-shade: oklch(0.12 0.014 180);
+  --gradient-primary: linear-gradient(115deg, var(--primary), var(--primary-glow));
+  --shadow-glow: 0 8px 24px -12px color-mix(in oklab, var(--brand) 20%, transparent);
+  --chart-1: var(--primary);
+  --chart-2: var(--cat-conference);
+  --chart-3: var(--cat-sports);
+  --chart-4: var(--cat-theatre);
+  --chart-5: var(--cat-concert);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--secondary-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0; }
+}
+
+.event-cover-overlay {
+  background: linear-gradient(90deg, var(--brand) 0%, color-mix(in oklab, var(--brand) 92%, transparent) 30%, color-mix(in oklab, var(--image-shade) 20%, transparent) 100%);
+}
+.auth-cover-overlay {
+  background: linear-gradient(0deg, var(--brand), color-mix(in oklab, var(--brand) 25%, transparent));
+}
+@media (max-width: 640px) {
+  .event-cover-overlay { background: color-mix(in oklab, var(--brand) 83%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@utility text-gradient {
+  background-image: var(--gradient-primary);
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+/* Ticket perforation: punched half-circles on the stub divider */
+@utility ticket-notch {
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    width: 22px; height: 22px; border-radius: 9999px;
+    background: var(--background);
+    left: -11px;
+  }
+  &::before { top: -11px; }
+  &::after { bottom: -11px; }
+}
+@utility grain {
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 8%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
