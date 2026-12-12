@@ -42,7 +42,7 @@ encore/
 
 | Method | Path | Access | Description |
 | --- | --- | --- | --- |
-| `POST` | `/api/auth/register` | Public | Register a new account (first user becomes `admin`) |
+| `POST` | `/api/auth/register` | Public | Register a new member account (`user` role) |
 | `POST` | `/api/auth/login` | Public | Authenticate and receive a JWT Bearer token |
 | `POST` | `/api/auth/login/user` | Public | Member sign-in portal (enforces `user` role) |
 | `POST` | `/api/auth/login/admin` | Public | Administrator sign-in portal (enforces `admin` role) |
@@ -85,6 +85,8 @@ npm run install:all
 ```bash
 cp backend/.env.example backend/.env
 ```
+
+On startup, the backend automatically provisions the system Administrator account from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env` (default: `admin@encore.events` / `Admin@1234`), while public registration (`/register`) always creates standard Member accounts.
 
 ### 3. Run in development mode (API + Frontend)
 

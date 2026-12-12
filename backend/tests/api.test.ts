@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { createApp } from "../src/app.js";
-import { closeDatabase, initDatabase } from "../src/db/database.js";
+import { closeDatabase, ensureDefaultAdmin, initDatabase } from "../src/db/database.js";
 
 describe("Event Ticket Booking REST API", () => {
   let dbPath: string;
@@ -13,6 +13,11 @@ describe("Event Ticket Booking REST API", () => {
   beforeEach(() => {
     dbPath = path.join(os.tmpdir(), `encore-test-${Date.now()}-${Math.random().toString(16).slice(2)}.db`);
     const db = initDatabase(dbPath, { seed: false });
+    ensureDefaultAdmin(db, {
+      name: "System Admin",
+      email: "admin@example.com",
+      password: "AdminPassword123!",
+    });
     app = createApp(db);
   });
 
@@ -29,12 +34,18 @@ describe("Event Ticket Booking REST API", () => {
     return res;
   }
 
+  async function loginAdmin() {
+    return request(app)
+      .post("/api/auth/login/admin")
+      .send({ email: "admin@example.com", password: "AdminPassword123!" });
+  }
+
   describe("Authentication & Roles", () => {
-    it("registers the first user as admin and subsequent users as standard users", async () => {
-      const first = await registerUser("Alice Admin", "alice@example.com");
+    it("registers public signups strictly as standard users", async () => {
+      const first = await registerUser("Alice Member", "alice@example.com");
       expect(first.status).toBe(201);
       expect(first.body.access_token).toBeTruthy();
-      expect(first.body.user.role).toBe("admin");
+      expect(first.body.user.role).toBe("user");
 
       const second = await registerUser("Bob User", "bob@example.com");
       expect(second.status).toBe(201);
@@ -63,19 +74,16 @@ describe("Event Ticket Booking REST API", () => {
     });
 
     it("enforces role separation on /api/auth/login/user and /api/auth/login/admin", async () => {
-      await registerUser("Alice Admin", "alice@example.com", "Secret123!");
       await registerUser("Bob Member", "bob@example.com", "Secret123!");
 
-      // Admin can use /login/admin, rejected on /login/user
-      const adminOk = await request(app)
-        .post("/api/auth/login/admin")
-        .send({ email: "alice@example.com", password: "Secret123!" });
+      // Provisioned admin can use /login/admin, rejected on /login/user
+      const adminOk = await loginAdmin();
       expect(adminOk.status).toBe(200);
       expect(adminOk.body.user.role).toBe("admin");
 
       const adminOnUser = await request(app)
         .post("/api/auth/login/user")
-        .send({ email: "alice@example.com", password: "Secret123!" });
+        .send({ email: "admin@example.com", password: "AdminPassword123!" });
       expect(adminOnUser.status).toBe(403);
 
       // Member can use /login/user, rejected on /login/admin
@@ -99,7 +107,7 @@ describe("Event Ticket Booking REST API", () => {
 
   describe("Events Management & Search", () => {
     it("allows admin to create, update, add seats, and delete events while blocking non-admins", async () => {
-      const admin = await registerUser("Admin", "admin@example.com");
+      const admin = await loginAdmin();
       const member = await registerUser("Member", "member@example.com");
       const adminToken = admin.body.access_token as string;
       const memberToken = member.body.access_token as string;
@@ -172,7 +180,7 @@ describe("Event Ticket Booking REST API", () => {
 
   describe("Booking & Cancellation Lifecycle", () => {
     it("books tickets, decreases seats, computes total price, and cancels returning seats", async () => {
-      const admin = await registerUser("Admin", "admin@example.com");
+      const admin = await loginAdmin();
       const alice = await registerUser("Alice", "alice@example.com");
       const bob = await registerUser("Bob", "bob@example.com");
 
@@ -242,7 +250,7 @@ describe("Event Ticket Booking REST API", () => {
     });
 
     it("rejects booking past events", async () => {
-      const admin = await registerUser("Admin", "admin@example.com");
+      const admin = await loginAdmin();
       const user = await registerUser("User", "user@example.com");
 
       const pastEvent = await request(app)

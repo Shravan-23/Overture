@@ -39,25 +39,17 @@ export class AuthService {
     const id = crypto.randomUUID();
     const now = new Date().toISOString();
 
-    // First registered user becomes the initial admin; all subsequent accounts are standard users.
-    this.db.exec("BEGIN IMMEDIATE");
+    // Public registration always creates a standard member account; admins are provisioned separately.
     try {
-      const countRow = this.db.prepare("SELECT COUNT(*) AS count FROM users").get() as {
-        count: number;
-      };
-      const role: "admin" | "user" = countRow.count === 0 ? "admin" : "user";
-
       this.db
         .prepare(
-          "INSERT INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+          "INSERT INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, 'user', ?)",
         )
-        .run(id, name, email, passwordHash, role, now);
-      this.db.exec("COMMIT");
+        .run(id, name, email, passwordHash, now);
 
-      const user: AuthenticatedUser = { id, name, email, role };
+      const user: AuthenticatedUser = { id, name, email, role: "user" };
       return { access_token: signAuthToken(user), user };
     } catch (err) {
-      this.db.exec("ROLLBACK");
       throw mapDatabaseError(err);
     }
   }

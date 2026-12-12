@@ -9,5 +9,9 @@ export const config = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   dbPath: path.resolve(process.cwd(), process.env.DB_PATH || "./data/encore.db"),
   corsOrigin: process.env.CORS_ORIGIN || "http://localhost:5173",
+  admin: {
+    name: process.env.ADMIN_NAME || "Encore Administrator",
+    email: (process.env.ADMIN_EMAIL || "admin@encore.events").toLowerCase(),
+    password: process.env.ADMIN_PASSWORD || "Admin@1234",
+  },
 };
-

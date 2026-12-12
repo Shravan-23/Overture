@@ -1,6 +1,9 @@
+import crypto from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
+import bcrypt from "bcryptjs";
+import { config } from "../config/env.js";
 
 let dbInstance: DatabaseSync | null = null;
 
@@ -147,6 +150,8 @@ export function initDatabase(
   `);
 
   if (options.seed) {
+    ensureDefaultAdmin(db, config.admin);
+
     const countRow = db.prepare("SELECT COUNT(*) AS count FROM events").get() as { count: number };
     if (countRow.count === 0) {
       const insert = db.prepare(`
@@ -173,6 +178,21 @@ export function initDatabase(
 
   dbInstance = db;
   return db;
+}
+
+export function ensureDefaultAdmin(
+  db: DatabaseSync,
+  admin: { name: string; email: string; password: string },
+): void {
+  const existing = db
+    .prepare("SELECT id FROM users WHERE role = 'admin' LIMIT 1")
+    .get() as { id: string } | undefined;
+  if (existing) return;
+
+  const hash = bcrypt.hashSync(admin.password, 10);
+  db.prepare(
+    "INSERT INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, 'admin', ?)",
+  ).run(crypto.randomUUID(), admin.name, admin.email.toLowerCase(), hash, new Date().toISOString());
 }
 
 export function closeDatabase(): void {
