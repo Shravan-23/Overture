@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, Pencil, Plus, Trash2, Armchair, Ban, Layers } from "lucide-react";
+import { CalendarDays, Download, Pencil, Plus, Search, Trash2, Armchair, Ban, Layers } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -28,6 +29,7 @@ import { AddSeatsDialog } from "@/components/app/AddSeatsDialog";
 import { CATEGORY_META } from "@/components/app/category";
 import { api } from "@/lib/api-client";
 import { hasStarted } from "@/lib/domain/rules";
+import { downloadEventsCsv } from "@/lib/csv";
 import { formatDate, formatPrice, formatTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { EventDto } from "@/lib/types";
@@ -50,6 +52,7 @@ function AdminContent() {
   const [formOpen, setFormOpen] = useState(false);
   const [seatsFor, setSeatsFor] = useState<EventDto | null>(null);
   const [deleting, setDeleting] = useState<EventDto | null>(null);
+  const [query, setQuery] = useState("");
 
   const del = useMutation({
     mutationFn: (id: string) => api.deleteEvent(id),
@@ -62,6 +65,16 @@ function AdminContent() {
   });
 
   const events = data ?? [];
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredEvents = normalizedQuery
+    ? events.filter(
+        (e) =>
+          e.name.toLowerCase().includes(normalizedQuery) ||
+          e.event_code.toLowerCase().includes(normalizedQuery) ||
+          e.venue.toLowerCase().includes(normalizedQuery) ||
+          e.category.toLowerCase().includes(normalizedQuery),
+      )
+    : events;
   const stats = [
     { l: "Total events", v: events.length, i: Layers },
     { l: "Upcoming", v: events.filter((e) => !hasStarted(e)).length, i: CalendarDays },
@@ -101,7 +114,26 @@ function AdminContent() {
           </div>
         ))}
       </div>
-      <div className="mt-8 overflow-hidden border-y border-border bg-card">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <div className="relative w-full max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            aria-label="Filter admin events"
+            placeholder="Filter by name, code, venue or category…"
+            className="bg-card pl-9"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+        <Button
+          variant="outline"
+          disabled={filteredEvents.length === 0}
+          onClick={() => downloadEventsCsv(filteredEvents)}
+        >
+          <Download className="h-4 w-4" /> Export CSV
+        </Button>
+      </div>
+      <div className="mt-4 overflow-hidden border-y border-border bg-card">
         {isLoading ? (
           <div className="space-y-2 p-4">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -121,7 +153,7 @@ function AdminContent() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {events.map((e) => {
+              {filteredEvents.map((e) => {
                 const m = CATEGORY_META[e.category];
                 return (
                   <TableRow key={e.id} className={cn(hasStarted(e) && "opacity-60")}>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { MapPin, QrCode, TicketX, Ticket } from "lucide-react";
+import { CalendarPlus, MapPin, QrCode, TicketX, Ticket } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -24,6 +24,7 @@ import { getEventMedia } from "@/components/app/event-media";
 import { useAuth } from "@/hooks/use-auth";
 import { api } from "@/lib/api-client";
 import { canCancel, hasStarted } from "@/lib/domain/rules";
+import { downloadBookingIcs } from "@/lib/calendar";
 import { formatDate, formatPrice, formatTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { BookingDto } from "@/lib/types";
@@ -161,9 +162,14 @@ function BookingTicket({ booking }: { booking: BookingDto }) {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {!cancelled && (
-            <Button variant="secondary" size="sm" onClick={() => setPassOpen(true)}>
-              <QrCode className="h-4 w-4" /> View pass
-            </Button>
+            <>
+              <Button variant="secondary" size="sm" onClick={() => setPassOpen(true)}>
+                <QrCode className="h-4 w-4" /> View pass
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => downloadBookingIcs(booking)}>
+                <CalendarPlus className="h-4 w-4" /> Add to Calendar
+              </Button>
+            </>
           )}
           {cancellable && (
             <AlertDialog>

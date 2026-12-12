@@ -3,7 +3,7 @@
 [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Incubyte/encore[39m
 
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mticket count validation[2m > [22maccepts a whole number within available seats[32m 2[2mms[22m[39m
- [32m✓[39m backend/tests/domain.test.ts[2m > [22mticket count validation[2m > [22mrejects invalid ticket count: 0[32m 2[2mms[22m[39m
+ [32m✓[39m backend/tests/domain.test.ts[2m > [22mticket count validation[2m > [22mrejects invalid ticket count: 0[32m 1[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mticket count validation[2m > [22mrejects invalid ticket count: -1[32m 0[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mticket count validation[2m > [22mrejects invalid ticket count: 1.5[32m 0[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mticket count validation[2m > [22mrejects invalid ticket count: 2[32m 0[2mms[22m[39m
@@ -23,29 +23,29 @@
  [32m✓[39m backend/tests/domain.test.ts[2m > [22madd seats validation[2m > [22mrejects -5[32m 0[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22madd seats validation[2m > [22mrejects 2.5[32m 0[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22madd seats validation[2m > [22mrejects 10[32m 0[2mms[22m[39m
- [32m✓[39m backend/tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mnormalises event codes to uppercase[32m 5[2mms[22m[39m
- [32m✓[39m backend/tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mrejects unknown categories[32m 2[2mms[22m[39m
+ [32m✓[39m backend/tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mnormalises event codes to uppercase[32m 4[2mms[22m[39m
+ [32m✓[39m backend/tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mrejects unknown categories[32m 1[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mrejects negative seat counts[32m 0[2mms[22m[39m
- [32m✓[39m backend/tests/domain.test.ts[2m > [22mevent input parsing[2m > [22msupports partial updates[32m 3[2mms[22m[39m
+ [32m✓[39m backend/tests/domain.test.ts[2m > [22mevent input parsing[2m > [22msupports partial updates[32m 2[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22msearch parameter parsing[2m > [22mdrops empty values and coerces numeric prices[32m 2[2mms[22m[39m
- [32m✓[39m backend/tests/domain.test.ts[2m > [22msearch parameter parsing[2m > [22mrejects minPrice greater than maxPrice[32m 0[2mms[22m[39m
-node.exe : (node:23452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+ [32m✓[39m backend/tests/domain.test.ts[2m > [22msearch parameter parsing[2m > [22mrejects minPrice greater than maxPrice[32m 1[2mms[22m[39m
+node.exe : (node:23728) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 At line:1 char:1
 + & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:23452) Ex...nge at any time:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:23728) Ex...nge at any time:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 (Use `node --trace-warnings ...` to show where the warning was created)
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mregisters the first user as admin and subsequent users as standard users[33m 372[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mrejects duplicate email registration with 409[32m 295[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mlogs in an existing user with valid credentials and rejects invalid ones[33m 401[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mprotects /api/events without a valid JWT[32m 51[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mEvents Management & Search[2m > [22mallows admin to create, update, add seats, and delete events while blocking non-admins[33m 333[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mbooks tickets, decreases seats, computes total price, and cancels returning seats[33m 434[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mrejects booking past events[32m 287[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mregisters the first user as admin and subsequent users as standard users[33m 438[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mrejects duplicate email registration with 409[33m 364[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mlogs in an existing user with valid credentials and rejects invalid ones[33m 470[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mprotects /api/events without a valid JWT[32m 69[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mEvents Management & Search[2m > [22mallows admin to create, update, add seats, and delete events while blocking non-admins[33m 419[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mbooks tickets, decreases seats, computes total price, and cancels returning seats[33m 554[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mrejects booking past events[33m 375[2mms[22m[39m
 
-[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
 
 [41m[1m FAIL [22m[49m frontend/src/test/app-routing.test.tsx[2m [ frontend/src/test/app-routing.test.tsx ][22m
 [31m[1mError[22m: Cannot find package '@/hooks/use-auth' imported from 
@@ -66,7 +66,29 @@ At line:1 char:1
 C:/Incubyte/encore/frontend/src/test/app-routing.test.tsx. Does the file exist?[39m
 [90m [2m❯[22m loadAndTransform backend/node_modules/vite/dist/node/chunks/config.js:[2m22907:33[22m[39m
 
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m frontend/src/test/components.test.tsx[2m [ frontend/src/test/components.test.tsx ][22m
+[31m[1mError[22m: Cannot find package '@/components/app/EventCard' imported from 
+'C:/Incubyte/encore/frontend/src/test/components.test.tsx'[39m
+[36m [2m❯[22m frontend/src/test/components.test.tsx:[2m5:1[22m[39m
+    [90m  3| [39mimport { QueryClient, QueryClientProvider } from "@tanstack/react-quer…
+    [90m  4| [39m[35mimport[39m { [33mMemoryRouter[39m } [35mfrom[39m [32m"react-router-dom"[39m[33m;[39m
+    [90m  5| [39m[35mimport[39m { [33mEventCard[39m } [35mfrom[39m 
+[32m"@/components/app/EventCard"[39m[33m;[39m
+    [90m   | [39m[31m^[39m
+    [90m  6| [39m[35mimport[39m { [33mBookDialog[39m } [35mfrom[39m 
+[32m"@/components/app/BookDialog"[39m[33m;[39m
+    [90m  7| [39m[35mimport[39m { [33mEventFilters[39m } [35mfrom[39m 
+[32m"@/components/app/EventFilters"[39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_MODULE_NOT_FOUND' }[39m
+[31m[1mCaused by: Error[22m: Failed to load url @/components/app/EventCard (resolved id: 
+@/components/app/EventCard) in C:/Incubyte/encore/frontend/src/test/components.test.tsx. Does the file exist?[39m
+[90m [2m❯[22m loadAndTransform backend/node_modules/vite/dist/node/chunks/config.js:[2m22907:33[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m frontend/src/test/event-media.test.ts[2m [ frontend/src/test/event-media.test.ts ][22m
 [31m[1mError[22m: Cannot find package '@/components/app/event-media' imported from 
@@ -85,13 +107,35 @@ C:/Incubyte/encore/frontend/src/test/app-routing.test.tsx. Does the file exist?
 @/components/app/event-media) in C:/Incubyte/encore/frontend/src/test/event-media.test.ts. Does the file exist?[39m
 [90m [2m❯[22m loadAndTransform backend/node_modules/vite/dist/node/chunks/config.js:[2m22907:33[22m[39m
 
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m frontend/src/test/ticket-pass.test.tsx[2m [ frontend/src/test/ticket-pass.test.tsx ][22m
+[31m[1mError[22m: Cannot find package '@/components/app/TicketPassDialog' imported from 
+'C:/Incubyte/encore/frontend/src/test/ticket-pass.test.tsx'[39m
+[36m [2m❯[22m frontend/src/test/ticket-pass.test.tsx:[2m3:1[22m[39m
+    [90m  1| [39m[35mimport[39m { render[33m,[39m screen } [35mfrom[39m 
+[32m"@testing-library/react"[39m[33m;[39m
+    [90m  2| [39m[35mimport[39m { describe[33m,[39m expect[33m,[39m it } [35mfrom[39m 
+[32m"vitest"[39m[33m;[39m
+    [90m  3| [39mimport { buildQrMatrix, TicketPassDialog } from "@/components/app/Tick…
+    [90m   | [39m[31m^[39m
+    [90m  4| [39m[35mimport[39m type { [33mBookingDto[39m } [35mfrom[39m [32m"@/lib/types"[39m[33m;[39m
+    [90m  5| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_MODULE_NOT_FOUND' }[39m
+[31m[1mCaused by: Error[22m: Failed to load url @/components/app/TicketPassDialog (resolved id: 
+@/components/app/TicketPassDialog) in C:/Incubyte/encore/frontend/src/test/ticket-pass.test.tsx. Does the file 
+exist?[39m
+[90m [2m❯[22m loadAndTransform backend/node_modules/vite/dist/node/chunks/config.js:[2m22907:33[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
 
 
-[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m Test Files [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (6)[39m
 [2m      Tests [22m [1m[32m34 passed[39m[22m[90m (34)[39m
-[2m   Start at [22m 14:26:52
-[2m   Duration [22m 3.93s[2m (transform 469ms, setup 0ms, collect 1.42s, tests 2.20s, environment 2ms, prepare 987ms)[22m
+[2m   Start at [22m 22:50:51
+[2m   Duration [22m 8.81s[2m (transform 2.14s, setup 0ms, collect 5.52s, tests 2.71s, environment 2ms, prepare 4.68s)[22m
 
 
 === FRONTEND TEST SUITE ===
@@ -111,7 +155,7 @@ C:/Incubyte/encore/frontend/src/test/app-routing.test.tsx. Does the file exist?
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mbooking availability[2m > [22mblocks booking when event has already started[32m 0[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mtotal price calculation[2m > [22mmultiplies ticket price by ticket count rounded to 2 decimals[32m 0[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mcancellation rules[2m > [22mallows the booking owner to cancel before the event starts[32m 0[2mms[22m[39m
- [32m✓[39m backend/tests/domain.test.ts[2m > [22mcancellation rules[2m > [22mforbids another user from cancelling[32m 1[2mms[22m[39m
+ [32m✓[39m backend/tests/domain.test.ts[2m > [22mcancellation rules[2m > [22mforbids another user from cancelling[32m 0[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mcancellation rules[2m > [22mforbids cancelling a booking twice[32m 0[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mcancellation rules[2m > [22mforbids cancelling after the event has started[32m 0[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22madd seats validation[2m > [22maccepts positive integers[32m 0[2mms[22m[39m
@@ -123,25 +167,25 @@ C:/Incubyte/encore/frontend/src/test/app-routing.test.tsx. Does the file exist?
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mrejects unknown categories[32m 2[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mrejects negative seat counts[32m 1[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22mevent input parsing[2m > [22msupports partial updates[32m 3[2mms[22m[39m
- [32m✓[39m backend/tests/domain.test.ts[2m > [22msearch parameter parsing[2m > [22mdrops empty values and coerces numeric prices[32m 2[2mms[22m[39m
+ [32m✓[39m backend/tests/domain.test.ts[2m > [22msearch parameter parsing[2m > [22mdrops empty values and coerces numeric prices[32m 1[2mms[22m[39m
  [32m✓[39m backend/tests/domain.test.ts[2m > [22msearch parameter parsing[2m > [22mrejects minPrice greater than maxPrice[32m 0[2mms[22m[39m
-node.exe : (node:25324) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+node.exe : (node:15976) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 At line:1 char:1
 + & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:25324) Ex...nge at any time:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:15976) Ex...nge at any time:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 (Use `node --trace-warnings ...` to show where the warning was created)
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mregisters the first user as admin and subsequent users as standard users[33m 386[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mrejects duplicate email registration with 409[33m 306[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mlogs in an existing user with valid credentials and rejects invalid ones[33m 416[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mprotects /api/events without a valid JWT[32m 56[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mEvents Management & Search[2m > [22mallows admin to create, update, add seats, and delete events while blocking non-admins[33m 353[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mbooks tickets, decreases seats, computes total price, and cancels returning seats[33m 458[2mms[22m[39m
- [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mrejects booking past events[33m 303[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mregisters the first user as admin and subsequent users as standard users[33m 382[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mrejects duplicate email registration with 409[32m 292[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mlogs in an existing user with valid credentials and rejects invalid ones[33m 400[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mprotects /api/events without a valid JWT[32m 51[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mEvents Management & Search[2m > [22mallows admin to create, update, add seats, and delete events while blocking non-admins[33m 354[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mbooks tickets, decreases seats, computes total price, and cancels returning seats[33m 489[2mms[22m[39m
+ [32m✓[39m backend/tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mrejects booking past events[33m 362[2mms[22m[39m
 
-[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
 
 [41m[1m FAIL [22m[49m frontend/src/test/app-routing.test.tsx[2m [ frontend/src/test/app-routing.test.tsx ][22m
 [31m[1mError[22m: Cannot find package '@/hooks/use-auth' imported from 
@@ -162,7 +206,29 @@ At line:1 char:1
 C:/Incubyte/encore/frontend/src/test/app-routing.test.tsx. Does the file exist?[39m
 [90m [2m❯[22m loadAndTransform frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:[2m36049:17[22m[39m
 
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m frontend/src/test/components.test.tsx[2m [ frontend/src/test/components.test.tsx ][22m
+[31m[1mError[22m: Cannot find package '@/components/app/EventCard' imported from 
+'C:/Incubyte/encore/frontend/src/test/components.test.tsx'[39m
+[36m [2m❯[22m frontend/src/test/components.test.tsx:[2m5:1[22m[39m
+    [90m  3| [39mimport { QueryClient, QueryClientProvider } from "@tanstack/react-quer…
+    [90m  4| [39m[35mimport[39m { [33mMemoryRouter[39m } [35mfrom[39m [32m"react-router-dom"[39m[33m;[39m
+    [90m  5| [39m[35mimport[39m { [33mEventCard[39m } [35mfrom[39m 
+[32m"@/components/app/EventCard"[39m[33m;[39m
+    [90m   | [39m[31m^[39m
+    [90m  6| [39m[35mimport[39m { [33mBookDialog[39m } [35mfrom[39m 
+[32m"@/components/app/BookDialog"[39m[33m;[39m
+    [90m  7| [39m[35mimport[39m { [33mEventFilters[39m } [35mfrom[39m 
+[32m"@/components/app/EventFilters"[39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_MODULE_NOT_FOUND' }[39m
+[31m[1mCaused by: Error[22m: Failed to load url @/components/app/EventCard (resolved id: 
+@/components/app/EventCard) in C:/Incubyte/encore/frontend/src/test/components.test.tsx. Does the file exist?[39m
+[90m [2m❯[22m loadAndTransform frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:[2m36049:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m frontend/src/test/event-media.test.ts[2m [ frontend/src/test/event-media.test.ts ][22m
 [31m[1mError[22m: Cannot find package '@/components/app/event-media' imported from 
@@ -181,12 +247,34 @@ C:/Incubyte/encore/frontend/src/test/app-routing.test.tsx. Does the file exist?
 @/components/app/event-media) in C:/Incubyte/encore/frontend/src/test/event-media.test.ts. Does the file exist?[39m
 [90m [2m❯[22m loadAndTransform frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:[2m36049:17[22m[39m
 
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m frontend/src/test/ticket-pass.test.tsx[2m [ frontend/src/test/ticket-pass.test.tsx ][22m
+[31m[1mError[22m: Cannot find package '@/components/app/TicketPassDialog' imported from 
+'C:/Incubyte/encore/frontend/src/test/ticket-pass.test.tsx'[39m
+[36m [2m❯[22m frontend/src/test/ticket-pass.test.tsx:[2m3:1[22m[39m
+    [90m  1| [39m[35mimport[39m { render[33m,[39m screen } [35mfrom[39m 
+[32m"@testing-library/react"[39m[33m;[39m
+    [90m  2| [39m[35mimport[39m { describe[33m,[39m expect[33m,[39m it } [35mfrom[39m 
+[32m"vitest"[39m[33m;[39m
+    [90m  3| [39mimport { buildQrMatrix, TicketPassDialog } from "@/components/app/Tick…
+    [90m   | [39m[31m^[39m
+    [90m  4| [39m[35mimport[39m type { [33mBookingDto[39m } [35mfrom[39m [32m"@/lib/types"[39m[33m;[39m
+    [90m  5| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_MODULE_NOT_FOUND' }[39m
+[31m[1mCaused by: Error[22m: Failed to load url @/components/app/TicketPassDialog (resolved id: 
+@/components/app/TicketPassDialog) in C:/Incubyte/encore/frontend/src/test/ticket-pass.test.tsx. Does the file 
+exist?[39m
+[90m [2m❯[22m loadAndTransform frontend/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:[2m36049:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
 
 
-[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m Test Files [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (6)[39m
 [2m      Tests [22m [1m[32m34 passed[39m[22m[90m (34)[39m
-[2m   Start at [22m 14:26:59
-[2m   Duration [22m 4.05s[2m (transform 495ms, setup 0ms, collect 1.41s, tests 2.30s, environment 1ms, prepare 1.10s)[22m
+[2m   Start at [22m 22:51:04
+[2m   Duration [22m 4.65s[2m (transform 1.10s, setup 0ms, collect 1.67s, tests 2.36s, environment 2ms, prepare 3.22s)[22m
 
 

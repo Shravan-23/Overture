@@ -4,7 +4,7 @@ import { ArrowRight, CalendarX2, Ticket, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EventCard } from "@/components/app/EventCard";
-import { EventFilters, type FilterValues } from "@/components/app/EventFilters";
+import { EventFilters, type EventSort, type FilterValues } from "@/components/app/EventFilters";
 import { EVENT_MEDIA } from "@/components/app/event-media";
 import { CATEGORY_META } from "@/components/app/category";
 import { useAuth } from "@/hooks/use-auth";
@@ -111,10 +111,16 @@ function CategoryBrowse() {
   );
 }
 
+const VALID_SORTS: EventSort[] = ["soonest", "price_asc", "price_desc", "seats_desc"];
+
 function readFilters(params: URLSearchParams): FilterValues {
   const cat = params.get("category");
   const validCat = EVENT_CATEGORIES.includes(cat as EventCategory)
     ? (cat as EventCategory)
+    : undefined;
+  const rawSort = params.get("sort");
+  const validSort = VALID_SORTS.includes(rawSort as EventSort)
+    ? (rawSort as EventSort)
     : undefined;
   const num = (k: string) => {
     const raw = params.get(k);
@@ -130,18 +136,29 @@ function readFilters(params: URLSearchParams): FilterValues {
     to: params.get("to") || undefined,
     minPrice: num("minPrice"),
     maxPrice: num("maxPrice"),
+    sort: validSort,
   };
 }
 
 function Dashboard() {
   const [searchParams, setSearchParams] = useSearchParams();
   const search = readFilters(searchParams);
-  const hasFilters = Object.values(search).some((v) => v !== undefined && v !== "");
+  const { sort, ...apiFilters } = search;
+  const hasFilters = Object.values(apiFilters).some((v) => v !== undefined && v !== "");
 
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["events", "list", search],
-    queryFn: () => (hasFilters ? api.searchEvents(search) : api.listEvents()),
+  const { data: rawData, isLoading, error } = useQuery({
+    queryKey: ["events", "list", apiFilters],
+    queryFn: () => (hasFilters ? api.searchEvents(apiFilters) : api.listEvents()),
   });
+
+  const data = rawData
+    ? [...rawData].sort((a, b) => {
+        if (sort === "price_asc") return a.ticket_price - b.ticket_price;
+        if (sort === "price_desc") return b.ticket_price - a.ticket_price;
+        if (sort === "seats_desc") return b.seats_available - a.seats_available;
+        return new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime();
+      })
+    : undefined;
 
   const onChange = (next: FilterValues) => {
     const params = new URLSearchParams();
