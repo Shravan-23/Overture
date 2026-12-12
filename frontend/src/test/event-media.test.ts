@@ -15,7 +15,7 @@ describe("event media resolution", () => {
       event_code: "CNC-NEON-01",
       name: "Neon Horizon Live Tour",
     });
-    expect(media.url).toBe("/images/concert.jpg");
+    expect(media.url).toBe("/images/neon.jpg");
   });
 
   it("generates deterministic SVG artwork for newly created events", () => {
