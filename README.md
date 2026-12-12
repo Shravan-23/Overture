@@ -44,6 +44,8 @@ encore/
 | --- | --- | --- | --- |
 | `POST` | `/api/auth/register` | Public | Register a new account (first user becomes `admin`) |
 | `POST` | `/api/auth/login` | Public | Authenticate and receive a JWT Bearer token |
+| `POST` | `/api/auth/login/user` | Public | Member sign-in portal (enforces `user` role) |
+| `POST` | `/api/auth/login/admin` | Public | Administrator sign-in portal (enforces `admin` role) |
 | `GET` | `/api/auth/me` | Protected | Return current authenticated user profile |
 | `GET` | `/api/events` | Protected | List upcoming events (`?all=true` for admins) |
 | `GET` | `/api/events/search` | Protected | Filter by `q`, `venue`, `category`, `from`, `to`, `minPrice`, `maxPrice` |
@@ -111,7 +113,7 @@ npm run lint
 
 ## Test Report
 
-The latest full test suite passed **48 of 48 tests** (34 backend unit & Supertest API integration tests + 14 frontend component, media & routing tests). See [test-report.txt](./test-report.txt) for the full verbose output.
+The latest full test suite passed **50 of 50 tests** (35 backend unit & Supertest API integration tests + 15 frontend component, media & routing tests). See [test-report.txt](./test-report.txt) for the full verbose output.
 
 ## Screenshots
 

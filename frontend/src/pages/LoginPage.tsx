@@ -20,7 +20,7 @@ export function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      await api.login({ email, password });
+      await api.loginUser({ email, password });
       toast.success("Welcome back!");
       navigate("/");
     } catch (err) {
@@ -69,6 +69,12 @@ export function LoginPage() {
           New here?{" "}
           <Link to="/register" className="font-medium text-primary hover:underline">
             Create an account
+          </Link>
+        </p>
+        <p className="border-t border-border pt-3 text-center text-xs text-muted-foreground">
+          Event organizer?{" "}
+          <Link to="/admin/login" className="font-semibold text-primary hover:underline">
+            Sign in to Admin Portal
           </Link>
         </p>
       </form>

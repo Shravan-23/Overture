@@ -82,6 +82,24 @@ export const api = {
     saveSession(session);
     return session;
   },
+  async loginUser(input: { email: string; password: string }) {
+    const session = await request<AuthSession>(
+      "/api/auth/login/user",
+      { method: "POST", body: JSON.stringify(input) },
+      false,
+    );
+    saveSession(session);
+    return session;
+  },
+  async loginAdmin(input: { email: string; password: string }) {
+    const session = await request<AuthSession>(
+      "/api/auth/login/admin",
+      { method: "POST", body: JSON.stringify(input) },
+      false,
+    );
+    saveSession(session);
+    return session;
+  },
   logout() {
     saveSession(null);
   },

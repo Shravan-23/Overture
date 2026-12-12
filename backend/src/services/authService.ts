@@ -62,7 +62,10 @@ export class AuthService {
     }
   }
 
-  async login(body: unknown): Promise<{ access_token: string; user: AuthenticatedUser }> {
+  async login(
+    body: unknown,
+    expectedRole?: "admin" | "user",
+  ): Promise<{ access_token: string; user: AuthenticatedUser }> {
     const parsed = loginSchema.safeParse(body);
     if (!parsed.success) {
       const issue = parsed.error.issues[0];
@@ -76,6 +79,14 @@ export class AuthService {
 
     if (!row || !(await bcrypt.compare(password, row.password_hash))) {
       throw new DomainError("INVALID_CREDENTIALS", "Invalid email or password.", 401);
+    }
+
+    if (expectedRole && row.role !== expectedRole) {
+      const message =
+        expectedRole === "admin"
+          ? "Administrator access required. Please use the Member sign in."
+          : "This is the Member sign in. Please use the Admin login portal.";
+      throw new DomainError("FORBIDDEN", message, 403);
     }
 
     const user: AuthenticatedUser = {

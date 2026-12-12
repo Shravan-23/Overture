@@ -62,6 +62,35 @@ describe("Event Ticket Booking REST API", () => {
       expect(bad.status).toBe(401);
     });
 
+    it("enforces role separation on /api/auth/login/user and /api/auth/login/admin", async () => {
+      await registerUser("Alice Admin", "alice@example.com", "Secret123!");
+      await registerUser("Bob Member", "bob@example.com", "Secret123!");
+
+      // Admin can use /login/admin, rejected on /login/user
+      const adminOk = await request(app)
+        .post("/api/auth/login/admin")
+        .send({ email: "alice@example.com", password: "Secret123!" });
+      expect(adminOk.status).toBe(200);
+      expect(adminOk.body.user.role).toBe("admin");
+
+      const adminOnUser = await request(app)
+        .post("/api/auth/login/user")
+        .send({ email: "alice@example.com", password: "Secret123!" });
+      expect(adminOnUser.status).toBe(403);
+
+      // Member can use /login/user, rejected on /login/admin
+      const userOk = await request(app)
+        .post("/api/auth/login/user")
+        .send({ email: "bob@example.com", password: "Secret123!" });
+      expect(userOk.status).toBe(200);
+      expect(userOk.body.user.role).toBe("user");
+
+      const userOnAdmin = await request(app)
+        .post("/api/auth/login/admin")
+        .send({ email: "bob@example.com", password: "Secret123!" });
+      expect(userOnAdmin.status).toBe(403);
+    });
+
     it("protects /api/events without a valid JWT", async () => {
       const res = await request(app).get("/api/events");
       expect(res.status).toBe(401);

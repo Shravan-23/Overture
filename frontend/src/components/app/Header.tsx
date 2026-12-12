@@ -77,6 +77,11 @@ export function Header() {
             </>
           ) : (
             <>
+              <Button variant="ghost" asChild className="hidden sm:inline-flex">
+                <Link to="/admin/login">
+                  <Shield className="h-4 w-4" /> Admin
+                </Link>
+              </Button>
               <Button variant="ghost" asChild>
                 <Link to="/login">Sign in</Link>
               </Button>
