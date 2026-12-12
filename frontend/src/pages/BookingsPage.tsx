@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { MapPin, TicketX, Ticket } from "lucide-react";
+import { MapPin, QrCode, TicketX, Ticket } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -18,6 +18,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { RequireAuth } from "@/components/app/RequireAuth";
+import { TicketPassDialog } from "@/components/app/TicketPassDialog";
 import { CATEGORY_META } from "@/components/app/category";
 import { getEventMedia } from "@/components/app/event-media";
 import { useAuth } from "@/hooks/use-auth";
@@ -91,7 +92,8 @@ function BookingsContent() {
 
 function BookingTicket({ booking }: { booking: BookingDto }) {
   const qc = useQueryClient();
-  const { session } = useAuth();
+  const { session, name } = useAuth();
+  const [passOpen, setPassOpen] = useState(false);
   const ev = booking.event;
   const cancellable =
     !!ev &&
@@ -157,34 +159,49 @@ function BookingTicket({ booking }: { booking: BookingDto }) {
           </div>
           <div className="font-display text-2xl font-bold">{formatPrice(booking.total_price)}</div>
         </div>
-        {cancellable && (
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button variant="outline" size="sm" disabled={cancel.isPending}>
-                <TicketX className="h-4 w-4" /> Cancel
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Cancel this booking?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  Your {booking.tickets} ticket{booking.tickets > 1 ? "s" : ""} for {ev.name} will
-                  be released. This can't be undone.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Keep booking</AlertDialogCancel>
-                <AlertDialogAction
-                  onClick={() => cancel.mutate()}
-                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                >
-                  Yes, cancel
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {!cancelled && (
+            <Button variant="secondary" size="sm" onClick={() => setPassOpen(true)}>
+              <QrCode className="h-4 w-4" /> View pass
+            </Button>
+          )}
+          {cancellable && (
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="outline" size="sm" disabled={cancel.isPending}>
+                  <TicketX className="h-4 w-4" /> Cancel
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Cancel this booking?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Your {booking.tickets} ticket{booking.tickets > 1 ? "s" : ""} for {ev.name} will
+                    be released. This can't be undone.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Keep booking</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={() => cancel.mutate()}
+                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                  >
+                    Yes, cancel
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          )}
+        </div>
       </div>
+      {!cancelled && (
+        <TicketPassDialog
+          booking={booking}
+          holderName={name}
+          open={passOpen}
+          onOpenChange={setPassOpen}
+        />
+      )}
     </article>
   );
 }
