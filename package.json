@@ -1,8 +1,8 @@
 {
-  "name": "encore-event-booking",
+  "name": "overture-event-booking",
   "version": "1.0.0",
   "private": true,
-  "description": "Encore — Full-stack Event Ticket Booking System (Express, SQLite, React, Tailwind CSS)",
+  "description": "Overture — Full-stack Event Ticket Booking System (Express, SQLite, React, Tailwind CSS)",
   "scripts": {
     "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
     "dev": "concurrently -n API,WEB -c cyan,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",

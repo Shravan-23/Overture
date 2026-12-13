@@ -1,4 +1,4 @@
-# Encore — Event Ticket Booking System
+# Overture — Event Ticket Booking System
 
 A full-stack Event Ticket Booking System built following Test-Driven Development (TDD) and clean architecture principles. Users can register, sign in with JWT authentication, browse and search upcoming events, book tickets with atomic seat locking, and cancel bookings. Administrators can create, edit, delete events, and allocate additional seats.
 
@@ -13,7 +13,7 @@ A full-stack Event Ticket Booking System built following Test-Driven Development
 ## Project Structure
 
 ```text
-encore/
+overture/
 ├── backend/
 │   ├── src/
 │   │   ├── config/        # Environment configuration
@@ -44,8 +44,6 @@ encore/
 | --- | --- | --- | --- |
 | `POST` | `/api/auth/register` | Public | Register a new member account (`user` role) |
 | `POST` | `/api/auth/login` | Public | Authenticate and receive a JWT Bearer token |
-| `POST` | `/api/auth/login/user` | Public | Member sign-in portal (enforces `user` role) |
-| `POST` | `/api/auth/login/admin` | Public | Administrator sign-in portal (enforces `admin` role) |
 | `GET` | `/api/auth/me` | Protected | Return current authenticated user profile |
 | `GET` | `/api/events` | Protected | List upcoming events (`?all=true` for admins) |
 | `GET` | `/api/events/search` | Protected | Filter by `q`, `venue`, `category`, `from`, `to`, `minPrice`, `maxPrice` |
@@ -86,7 +84,7 @@ npm run install:all
 cp backend/.env.example backend/.env
 ```
 
-On startup, the backend automatically provisions the system Administrator account from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env` (default: `admin@encore.events` / `Admin@1234`), while public registration (`/register`) always creates standard Member accounts.
+On startup, the backend automatically provisions the system Administrator account from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env` (default: `admin@overture.events` / `Admin@1234`), while public registration (`/register`) always creates standard Member accounts. Both roles sign in via `/login`, with administrators routed directly to the event operations console (`/admin`).
 
 ### 3. Run in development mode (API + Frontend)
 
@@ -115,7 +113,7 @@ npm run lint
 
 ## Test Report
 
-The latest full test suite passed **50 of 50 tests** (35 backend unit & Supertest API integration tests + 15 frontend component, media & routing tests). See [test-report.txt](./test-report.txt) for the full verbose output.
+The latest full test suite passed **49 of 49 tests** (35 backend unit & Supertest API integration tests + 14 frontend component, media & routing tests). See [test-report.txt](./test-report.txt) for the full verbose output.
 
 ## Screenshots
 

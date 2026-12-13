@@ -25,24 +25,6 @@ export function createAuthRoutes(db: DatabaseSync): Router {
     }
   });
 
-  router.post("/login/user", async (req, res, next) => {
-    try {
-      const session = await authService.login(req.body, "user");
-      res.status(200).json(session);
-    } catch (err) {
-      next(err);
-    }
-  });
-
-  router.post("/login/admin", async (req, res, next) => {
-    try {
-      const session = await authService.login(req.body, "admin");
-      res.status(200).json(session);
-    } catch (err) {
-      next(err);
-    }
-  });
-
   router.get("/me", requireAuth, (req, res, next) => {
     try {
       const me = authService.getMe(req.user!.id);

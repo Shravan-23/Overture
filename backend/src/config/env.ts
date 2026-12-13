@@ -5,13 +5,13 @@ dotenv.config();
 
 export const config = {
   port: Number(process.env.PORT || 4000),
-  jwtSecret: process.env.JWT_SECRET || "encore-dev-jwt-secret-change-in-production",
+  jwtSecret: process.env.JWT_SECRET || "overture-dev-jwt-secret-change-in-production",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
-  dbPath: path.resolve(process.cwd(), process.env.DB_PATH || "./data/encore.db"),
+  dbPath: path.resolve(process.cwd(), process.env.DB_PATH || "./data/overture.db"),
   corsOrigin: process.env.CORS_ORIGIN || "http://localhost:5173",
   admin: {
-    name: process.env.ADMIN_NAME || "Encore Administrator",
-    email: (process.env.ADMIN_EMAIL || "admin@encore.events").toLowerCase(),
+    name: process.env.ADMIN_NAME || "Overture Administrator",
+    email: (process.env.ADMIN_EMAIL || "admin@overture.events").toLowerCase(),
     password: process.env.ADMIN_PASSWORD || "Admin@1234",
   },
 };

@@ -29,9 +29,7 @@ export function RequireAuth({ children, admin = false }: { children: ReactNode; 
           </p>
           {!session && (
             <Button asChild className="mt-6 rounded-full">
-              <Link to={admin ? "/admin/login" : "/login"}>
-                {admin ? "Admin sign in" : "Sign in"}
-              </Link>
+              <Link to="/login">Sign in</Link>
             </Button>
           )}
         </div>

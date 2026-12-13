@@ -6,6 +6,6 @@ const db = initDatabase(config.dbPath, { seed: true });
 const app = createApp(db);
 
 app.listen(config.port, () => {
-  console.log(`Encore API listening on http://localhost:${config.port}`);
+  console.log(`Overture API listening on http://localhost:${config.port}`);
 });
 

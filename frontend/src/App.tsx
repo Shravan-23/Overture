@@ -8,7 +8,6 @@ import { LoginPage } from "@/pages/LoginPage";
 import { RegisterPage } from "@/pages/RegisterPage";
 import { BookingsPage } from "@/pages/BookingsPage";
 import { AdminPage } from "@/pages/AdminPage";
-import { AdminLoginPage } from "@/pages/AdminLoginPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -52,7 +51,6 @@ export function App() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
-                <Route path="/admin/login" element={<AdminLoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/bookings" element={<BookingsPage />} />
                 <Route path="/admin" element={<AdminPage />} />
@@ -62,10 +60,10 @@ export function App() {
             <footer className="border-t border-border bg-card py-6 text-xs text-muted-foreground">
               <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
                 <span className="font-semibold text-primary">
-                  encore<span className="text-accent">.</span>
+                  overture<span className="text-accent">.</span>
                 </span>
                 <span>Concerts · Conferences · Sports · Theatre</span>
-                <span>© {new Date().getFullYear()} Encore</span>
+                <span>© {new Date().getFullYear()} Overture</span>
               </div>
             </footer>
           </div>

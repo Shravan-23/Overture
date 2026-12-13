@@ -75,7 +75,7 @@ export function TicketPassDialog({
         <div className="bg-brand px-6 py-5 text-brand-foreground">
           <div className="flex items-center justify-between">
             <span className="font-display text-lg font-extrabold tracking-tight">
-              encore<span className="text-accent">.</span> pass
+              overture<span className="text-accent">.</span> pass
             </span>
             <span className="rounded-full bg-accent/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
               {ev.event_code}
@@ -98,7 +98,7 @@ export function TicketPassDialog({
               <div className="text-[11px] font-semibold uppercase text-muted-foreground">
                 Attendee
               </div>
-              <div className="mt-0.5 font-semibold">{holderName || "Encore Member"}</div>
+              <div className="mt-0.5 font-semibold">{holderName || "Overture Member"}</div>
             </div>
             <div>
               <div className="text-[11px] font-semibold uppercase text-muted-foreground">

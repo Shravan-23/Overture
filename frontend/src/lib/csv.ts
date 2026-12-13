@@ -41,7 +41,7 @@ export function downloadEventsCsv(events: EventDto[]): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "encore-events-inventory.csv";
+  link.download = "overture-events-inventory.csv";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

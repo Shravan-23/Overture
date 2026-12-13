@@ -36,7 +36,7 @@ describe("Event Ticket Booking REST API", () => {
 
   async function loginAdmin() {
     return request(app)
-      .post("/api/auth/login/admin")
+      .post("/api/auth/login")
       .send({ email: "admin@example.com", password: "AdminPassword123!" });
   }
 
@@ -73,30 +73,18 @@ describe("Event Ticket Booking REST API", () => {
       expect(bad.status).toBe(401);
     });
 
-    it("enforces role separation on /api/auth/login/user and /api/auth/login/admin", async () => {
+    it("returns the appropriate role on unified /api/auth/login for admin and member", async () => {
       await registerUser("Bob Member", "bob@example.com", "Secret123!");
 
-      // Provisioned admin can use /login/admin, rejected on /login/user
       const adminOk = await loginAdmin();
       expect(adminOk.status).toBe(200);
       expect(adminOk.body.user.role).toBe("admin");
 
-      const adminOnUser = await request(app)
-        .post("/api/auth/login/user")
-        .send({ email: "admin@example.com", password: "AdminPassword123!" });
-      expect(adminOnUser.status).toBe(403);
-
-      // Member can use /login/user, rejected on /login/admin
       const userOk = await request(app)
-        .post("/api/auth/login/user")
+        .post("/api/auth/login")
         .send({ email: "bob@example.com", password: "Secret123!" });
       expect(userOk.status).toBe(200);
       expect(userOk.body.user.role).toBe("user");
-
-      const userOnAdmin = await request(app)
-        .post("/api/auth/login/admin")
-        .send({ email: "bob@example.com", password: "Secret123!" });
-      expect(userOnAdmin.status).toBe(403);
     });
 
     it("protects /api/events without a valid JWT", async () => {

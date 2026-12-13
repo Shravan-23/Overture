@@ -20,9 +20,9 @@ export function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      await api.loginUser({ email, password });
-      toast.success("Welcome back!");
-      navigate("/");
+      const session = await api.login({ email, password });
+      toast.success(session.user.role === "admin" ? "Welcome back, Administrator" : "Welcome back!");
+      navigate(session.user.role === "admin" ? "/admin" : "/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign in failed");
     } finally {
@@ -31,7 +31,7 @@ export function LoginPage() {
   }
 
   return (
-    <AuthShell title="Welcome back" subtitle="Sign in to continue booking.">
+    <AuthShell title="Welcome back" subtitle="Sign in to book tickets or manage your events.">
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
@@ -40,6 +40,7 @@ export function LoginPage() {
             id="email"
             type="email"
             autoComplete="email"
+            placeholder="you@example.com"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -71,14 +72,7 @@ export function LoginPage() {
             Create an account
           </Link>
         </p>
-        <p className="border-t border-border pt-3 text-center text-xs text-muted-foreground">
-          Event organizer?{" "}
-          <Link to="/admin/login" className="font-semibold text-primary hover:underline">
-            Sign in to Admin Portal
-          </Link>
-        </p>
       </form>
     </AuthShell>
   );
 }
-

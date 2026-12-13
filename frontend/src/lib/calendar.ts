@@ -25,10 +25,10 @@ export function buildBookingIcs(booking: BookingDto): string {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Encore//Event Ticket Booking//EN",
+    "PRODID:-//Overture//Event Ticket Booking//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    `UID:${booking.id}@encore.events`,
+    `UID:${booking.id}@overture.events`,
     `DTSTAMP:${stamp}`,
     `DTSTART:${start}`,
     `DTEND:${end}`,

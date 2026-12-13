@@ -12,13 +12,13 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
           <Ticket className="mb-6 h-9 w-9 text-accent" />
           <p className="text-sm font-semibold text-brand-muted">EXPERIENCE IT LIVE</p>
           <h2 className="mt-4 max-w-md text-4xl font-extrabold leading-tight">Great nights start<br />with a ticket.</h2>
-          <p className="mt-5 max-w-sm text-base leading-relaxed text-brand-muted">Your favourite music. The big match. A new perspective. Find your next moment with Encore.</p>
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-brand-muted">Your favourite music. The big match. A new perspective. Find your next moment with Overture.</p>
           <div className="mt-10 border-t border-brand-foreground/20 pt-5 text-sm text-brand-muted">Concerts · Conferences · Sports · Theatre</div>
         </div>
       </div>
       <div className="flex items-center justify-center px-5 py-12 sm:px-10">
         <div className="w-full max-w-sm">
-          <p className="mb-8 text-sm font-extrabold text-primary">encore<span className="text-cat-concert">.</span></p>
+          <p className="mb-8 text-sm font-extrabold text-primary">overture<span className="text-cat-concert">.</span></p>
           <h1 className="text-3xl font-extrabold">{title}</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{subtitle}</p>
           <div className="mt-8">{children}</div>

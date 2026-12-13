@@ -38,7 +38,7 @@ export function getEventMedia(event: {
 
   const title = escapeXml(event.event_code);
   const identityText = escapeXml(event.name);
-  const artwork = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#132a2c"/><path d="M0 90h960M0 450h960M90 0v540M870 0v540" stroke="#d4af37" opacity=".2"/><text x="90" y="190" fill="#d4af37" font-family="sans-serif" font-size="24">ENCORE · LIVE EVENTS</text><text x="90" y="290" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="48">${title}</text><text x="90" y="360" fill="#9fb8b6" font-family="sans-serif" font-size="22">${identityText}</text></svg>`;
+  const artwork = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#132a2c"/><path d="M0 90h960M0 450h960M90 0v540M870 0v540" stroke="#d4af37" opacity=".2"/><text x="90" y="190" fill="#d4af37" font-family="sans-serif" font-size="24">OVERTURE · LIVE EVENTS</text><text x="90" y="290" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="48">${title}</text><text x="90" y="360" fill="#9fb8b6" font-family="sans-serif" font-size="22">${identityText}</text></svg>`;
   return {
     url: `data:image/svg+xml,${encodeURIComponent(artwork)}`,
     alt: `Event artwork for ${event.name}`,

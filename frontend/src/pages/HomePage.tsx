@@ -31,7 +31,7 @@ function DiscoverCover({ signedIn }: { signedIn: boolean }) {
           </h1>
           <p className="mt-3 max-w-md text-sm leading-6 text-brand-muted">
             From the front row to the final whistle.
-            <br className="hidden sm:block" /> Find your next unforgettable experience with Encore.
+            <br className="hidden sm:block" /> Find your next unforgettable experience with Overture.
           </p>
           {!signedIn && (
             <Button asChild className="mt-5 bg-accent text-accent-foreground hover:bg-accent/90">

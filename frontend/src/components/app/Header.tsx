@@ -38,10 +38,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-6 px-4 sm:px-6">
-        <Link to="/" aria-label="Encore home" className="flex shrink-0 items-center gap-2">
+        <Link to="/" aria-label="Overture home" className="flex shrink-0 items-center gap-2">
           <LogoMark className="h-8 w-8" />
           <span className="font-display text-2xl font-extrabold text-primary">
-            encore<span className="text-cat-concert">.</span>
+            overture<span className="text-cat-concert">.</span>
           </span>
         </Link>
         {session && (
@@ -77,11 +77,6 @@ export function Header() {
             </>
           ) : (
             <>
-              <Button variant="ghost" asChild className="hidden sm:inline-flex">
-                <Link to="/admin/login">
-                  <Shield className="h-4 w-4" /> Admin
-                </Link>
-              </Button>
               <Button variant="ghost" asChild>
                 <Link to="/login">Sign in</Link>
               </Button>
