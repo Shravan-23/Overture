@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { EventCard } from "@/components/app/EventCard";
+import { EventCalendarView } from "@/components/app/EventCalendarView";
 import { BookDialog } from "@/components/app/BookDialog";
 import { EventFilters } from "@/components/app/EventFilters";
 import { buildGoogleCalendarUrl } from "@/lib/calendar";
@@ -79,6 +80,17 @@ describe("EventFilters component", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /^Concert$/i }));
     expect(onChange).toHaveBeenCalledWith({ category: "concert" });
+  });
+});
+
+describe("EventCalendarView component", () => {
+  it("renders events for their scheduled month and allows selecting a date", () => {
+    wrap(<EventCalendarView events={[baseEvent]} />);
+    expect(screen.getByText("June 2028")).toBeInTheDocument();
+    expect(screen.getByText("Midnight Synth Concert")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /1 event/i }));
+    expect(screen.getByText(/Events on 2028-06-/i)).toBeInTheDocument();
   });
 });
 

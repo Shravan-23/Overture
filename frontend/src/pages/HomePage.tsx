@@ -3,8 +3,10 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
+  CalendarDays,
   CalendarPlus,
   CalendarX2,
+  LayoutGrid,
   MapPin,
   QrCode,
   ShieldCheck,
@@ -15,6 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EventCard } from "@/components/app/EventCard";
+import { EventCalendarView } from "@/components/app/EventCalendarView";
 import { EventFilters, type EventSort, type FilterValues } from "@/components/app/EventFilters";
 import { BookDialog } from "@/components/app/BookDialog";
 import { EventDetailDialog } from "@/components/app/EventDetailDialog";
@@ -33,38 +36,74 @@ const LANDING_HIGHLIGHTS = [
   {
     code: "CNC-LOLLA-27",
     title: "Lollapalooza India 2027",
-    category: "Concert",
+    category: "concert" as EventCategory,
     date: "23 Jan 2027",
     city: "Mahalaxmi Race Course, Mumbai",
     price: "₹6,999",
     image: "/images/neon.jpg",
   },
   {
-    code: "SPT-IPL-27",
-    title: "IPL 2027: RCB vs MI Opener",
-    category: "Sports",
-    date: "10 Mar 2027",
-    city: "M. Chinnaswamy Stadium, Bengaluru",
-    price: "₹3,500",
-    image: "/images/sports.jpg",
+    code: "CNC-FOO-27",
+    title: "Foo Fighters India Tour 2027",
+    category: "concert" as EventCategory,
+    date: "31 Jan 2027",
+    city: "Jio World Garden, Mumbai",
+    price: "₹5,499",
+    image: "/images/concert.jpg",
+  },
+  {
+    code: "SPT-MAR-27",
+    title: "Tata Mumbai Half Marathon 2027",
+    category: "sports" as EventCategory,
+    date: "17 Jan 2027",
+    city: "Worli Sea Link Promenade, Mumbai",
+    price: "₹1,200",
+    image: "/images/marathon.jpg",
   },
   {
     code: "THR-SAMAY-27",
     title: "Samay Raina: Unfiltered Live",
-    category: "Theatre",
+    category: "theatre" as EventCategory,
     date: "20 Feb 2027",
     city: "IG Indoor Stadium, New Delhi",
     price: "₹1,499",
     image: "/images/standup.jpg",
   },
   {
+    code: "THR-NMACC-27",
+    title: "Mere Krishn: The Grand Musical",
+    category: "theatre" as EventCategory,
+    date: "05 Mar 2027",
+    city: "NMACC The Grand Theatre, Mumbai",
+    price: "₹2,200",
+    image: "/images/theatre-stage.jpg",
+  },
+  {
+    code: "SPT-IPL-27",
+    title: "IPL 2027: RCB vs MI Opener",
+    category: "sports" as EventCategory,
+    date: "10 Mar 2027",
+    city: "M. Chinnaswamy Stadium, Bengaluru",
+    price: "₹3,500",
+    image: "/images/sports.jpg",
+  },
+  {
     code: "CNF-MLDS-27",
     title: "ML Developers Summit 2027",
-    category: "Conference",
+    category: "conference" as EventCategory,
     date: "16 Mar 2027",
     city: "NIMHANS Convention Centre, Bengaluru",
     price: "₹3,499",
     image: "/images/conference.jpg",
+  },
+  {
+    code: "CNF-GIDS-27",
+    title: "Great International Developer Summit",
+    category: "conference" as EventCategory,
+    date: "27 Apr 2027",
+    city: "J.N. Tata Auditorium, Bengaluru",
+    price: "₹4,499",
+    image: "/images/workshop.jpg",
   },
 ];
 
@@ -124,57 +163,85 @@ export function HomePage() {
 }
 
 function CategoryBrowse() {
+  const [selectedCat, setSelectedCat] = useState<EventCategory | "all">("all");
+  const visibleHighlights =
+    selectedCat === "all"
+      ? LANDING_HIGHLIGHTS
+      : LANDING_HIGHLIGHTS.filter((item) => item.category === selectedCat);
+
   return (
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6">
-      <section>
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+      <section id="events">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase text-primary">Trending in India</p>
-            <h2 className="mt-1 text-2xl font-extrabold">Featured live experiences</h2>
+            <h2 className="mt-1 text-2xl font-extrabold">All upcoming live events</h2>
           </div>
-          <Button variant="link" asChild>
-            <Link to="/login">
-              Sign in to book tickets <ArrowRight />
-            </Link>
-          </Button>
+          <div className="flex flex-wrap gap-1.5">
+            <Button
+              type="button"
+              size="sm"
+              variant={selectedCat === "all" ? "default" : "outline"}
+              onClick={() => setSelectedCat("all")}
+            >
+              All
+            </Button>
+            {EVENT_CATEGORIES.map((c) => (
+              <Button
+                key={c}
+                type="button"
+                size="sm"
+                variant={selectedCat === c ? "default" : "outline"}
+                onClick={() => setSelectedCat(c)}
+              >
+                {CATEGORY_META[c].label}
+              </Button>
+            ))}
+          </div>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {LANDING_HIGHLIGHTS.map((item) => (
-            <Link
-              key={item.code}
-              to="/login"
-              className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-glow"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden bg-brand">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="absolute left-3 top-3 rounded bg-card/95 px-2 py-0.5 text-[11px] font-bold text-primary shadow-xs">
-                  {item.date}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col p-4">
-                <span className="text-[11px] font-bold uppercase text-primary">
-                  {item.category}
-                </span>
-                <h3 className="mt-1 line-clamp-1 font-extrabold group-hover:text-primary">
-                  {item.title}
-                </h3>
-                <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{item.city}</span>
-                </p>
-                <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-sm">
-                  <span className="font-extrabold">{item.price}</span>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                    Book <ArrowUpRight className="h-3.5 w-3.5" />
+          {visibleHighlights.map((item) => {
+            const meta = CATEGORY_META[item.category];
+            return (
+              <Link
+                key={item.code}
+                to="/login"
+                className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-glow"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-brand">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 rounded bg-card/95 px-2 py-0.5 text-[11px] font-bold text-primary shadow-xs">
+                    {item.date}
                   </span>
                 </div>
-              </div>
-            </Link>
-          ))}
+                <div className="flex flex-1 flex-col p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={cn("text-[11px] font-bold uppercase", meta.text)}>
+                      {meta.label}
+                    </span>
+                    <span className="font-mono text-[10px] text-muted-foreground">{item.code}</span>
+                  </div>
+                  <h3 className="mt-1 line-clamp-1 font-extrabold group-hover:text-primary">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">{item.city}</span>
+                  </p>
+                  <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-sm">
+                    <span className="font-extrabold">{item.price}</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                      Book tickets <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -355,6 +422,7 @@ function readFilters(params: URLSearchParams): FilterValues {
 
 function Dashboard() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const viewMode = searchParams.get("view") === "calendar" ? "calendar" : "grid";
   const search = readFilters(searchParams);
   const { sort, ...apiFilters } = search;
   const hasFilters = Object.values(apiFilters).some((v) => v !== undefined && v !== "");
@@ -377,8 +445,16 @@ function Dashboard() {
       })
     : undefined;
 
+  const setViewMode = (nextView: "grid" | "calendar") => {
+    const params = new URLSearchParams(searchParams);
+    if (nextView === "calendar") params.set("view", "calendar");
+    else params.delete("view");
+    setSearchParams(params, { replace: true });
+  };
+
   const onChange = (next: FilterValues) => {
     const params = new URLSearchParams();
+    if (viewMode === "calendar") params.set("view", "calendar");
     Object.entries(next).forEach(([k, v]) => {
       if (v !== undefined && v !== "") params.set(k, String(v));
     });
@@ -391,32 +467,54 @@ function Dashboard() {
     <div className="mx-auto max-w-7xl px-4 pb-12 pt-7 sm:px-6">
       {spotlight && <FeaturedSpotlight event={spotlight} />}
       <EventFilters value={search} onChange={onChange} />
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-muted-foreground">Cities:</span>
-        <Button
-          type="button"
-          size="sm"
-          variant={!search.venue ? "secondary" : "ghost"}
-          className="h-7 rounded-full px-3 text-xs"
-          onClick={() => onChange({ ...search, venue: undefined })}
-        >
-          All cities
-        </Button>
-        {QUICK_CITIES.map((city) => {
-          const active = search.venue?.toLowerCase() === city.toLowerCase();
-          return (
-            <Button
-              key={city}
-              type="button"
-              size="sm"
-              variant={active ? "secondary" : "ghost"}
-              className="h-7 rounded-full px-3 text-xs"
-              onClick={() => onChange({ ...search, venue: active ? undefined : city })}
-            >
-              <MapPin className="h-3 w-3" /> {city}
-            </Button>
-          );
-        })}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-muted-foreground">Cities:</span>
+          <Button
+            type="button"
+            size="sm"
+            variant={!search.venue ? "secondary" : "ghost"}
+            className="h-7 rounded-full px-3 text-xs"
+            onClick={() => onChange({ ...search, venue: undefined })}
+          >
+            All cities
+          </Button>
+          {QUICK_CITIES.map((city) => {
+            const active = search.venue?.toLowerCase() === city.toLowerCase();
+            return (
+              <Button
+                key={city}
+                type="button"
+                size="sm"
+                variant={active ? "secondary" : "ghost"}
+                className="h-7 rounded-full px-3 text-xs"
+                onClick={() => onChange({ ...search, venue: active ? undefined : city })}
+              >
+                <MapPin className="h-3 w-3" /> {city}
+              </Button>
+            );
+          })}
+        </div>
+        <div className="inline-flex rounded-lg border border-border bg-card p-0.5">
+          <Button
+            type="button"
+            size="sm"
+            variant={viewMode === "grid" ? "default" : "ghost"}
+            className="h-7 px-2.5 text-xs"
+            onClick={() => setViewMode("grid")}
+          >
+            <LayoutGrid className="h-3.5 w-3.5" /> Grid
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant={viewMode === "calendar" ? "default" : "ghost"}
+            className="h-7 px-2.5 text-xs"
+            onClick={() => setViewMode("calendar")}
+          >
+            <CalendarDays className="h-3.5 w-3.5" /> Calendar
+          </Button>
+        </div>
       </div>
 
       <div className="mb-5 mt-6 flex flex-wrap items-end justify-between gap-2">
@@ -442,11 +540,15 @@ function Dashboard() {
           ))}
         </div>
       ) : data && data.length > 0 ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {data.map((e) => (
-            <EventCard key={e.id} event={e} />
-          ))}
-        </div>
+        viewMode === "calendar" ? (
+          <EventCalendarView events={data} />
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {data.map((e) => (
+              <EventCard key={e.id} event={e} />
+            ))}
+          </div>
+        )
       ) : (
         <div className="border-y border-border py-14 text-center">
           <CalendarX2 className="mx-auto h-9 w-9 text-muted-foreground" />

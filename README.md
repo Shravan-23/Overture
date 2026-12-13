@@ -113,7 +113,7 @@ npm run lint
 
 ## Test Report
 
-The latest full test suite passed **49 of 49 tests** (35 backend unit & Supertest API integration tests + 14 frontend component, media & routing tests). See [test-report.txt](./test-report.txt) for the full verbose output.
+The latest full test suite passed **50 of 50 tests** (35 backend unit & Supertest API integration tests + 15 frontend component, media & routing tests). See [test-report.txt](./test-report.txt) for the full verbose output.
 
 ## Screenshots
 
