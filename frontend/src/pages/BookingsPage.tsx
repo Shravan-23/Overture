@@ -24,7 +24,7 @@ import { getEventMedia } from "@/components/app/event-media";
 import { useAuth } from "@/hooks/use-auth";
 import { api } from "@/lib/api-client";
 import { canCancel, hasStarted } from "@/lib/domain/rules";
-import { downloadBookingIcs } from "@/lib/calendar";
+import { openGoogleCalendar } from "@/lib/calendar";
 import { formatDate, formatPrice, formatTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { BookingDto } from "@/lib/types";
@@ -166,7 +166,7 @@ function BookingTicket({ booking }: { booking: BookingDto }) {
               <Button variant="secondary" size="sm" onClick={() => setPassOpen(true)}>
                 <QrCode className="h-4 w-4" /> View pass
               </Button>
-              <Button variant="outline" size="sm" onClick={() => downloadBookingIcs(booking)}>
+              <Button variant="outline" size="sm" onClick={() => openGoogleCalendar(booking)}>
                 <CalendarPlus className="h-4 w-4" /> Add to Calendar
               </Button>
             </>

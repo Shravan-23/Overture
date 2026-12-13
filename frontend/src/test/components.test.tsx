@@ -5,7 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { EventCard } from "@/components/app/EventCard";
 import { BookDialog } from "@/components/app/BookDialog";
 import { EventFilters } from "@/components/app/EventFilters";
-import { buildBookingIcs } from "@/lib/calendar";
+import { buildGoogleCalendarUrl } from "@/lib/calendar";
 import { buildEventsCsv } from "@/lib/csv";
 import type { BookingDto, EventDto } from "@/lib/types";
 
@@ -83,7 +83,7 @@ describe("EventFilters component", () => {
 });
 
 describe("Calendar & CSV utilities", () => {
-  it("builds a valid .ics calendar invite for a booking", () => {
+  it("builds a valid Google Calendar URL for a booking", () => {
     const booking: BookingDto = {
       id: "bk-12345678",
       tickets: 2,
@@ -92,11 +92,11 @@ describe("Calendar & CSV utilities", () => {
       status: "confirmed",
       event: baseEvent,
     };
-    const ics = buildBookingIcs(booking);
-    expect(ics).toContain("BEGIN:VCALENDAR");
-    expect(ics).toContain("SUMMARY:Midnight Synth Concert");
-    expect(ics).toContain("LOCATION:Mumbai Arena");
-    expect(ics).toContain("END:VCALENDAR");
+    const url = buildGoogleCalendarUrl(booking);
+    expect(url).toContain("https://calendar.google.com/calendar/render?");
+    expect(url).toContain("action=TEMPLATE");
+    expect(url).toContain("text=Midnight+Synth+Concert");
+    expect(url).toContain("location=Mumbai+Arena");
   });
 
   it("builds a valid CSV inventory export", () => {
