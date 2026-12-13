@@ -21,16 +21,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EventCard } from "@/components/app/EventCard";
 import { EventCalendarView } from "@/components/app/EventCalendarView";
 import { EventFilters, type EventSort, type FilterValues } from "@/components/app/EventFilters";
-import { BookDialog } from "@/components/app/BookDialog";
-import { EventDetailDialog } from "@/components/app/EventDetailDialog";
-import { EVENT_MEDIA, getEventMedia } from "@/components/app/event-media";
+import { EVENT_MEDIA } from "@/components/app/event-media";
 import { CATEGORY_META } from "@/components/app/category";
 import { useAuth } from "@/hooks/use-auth";
 import { api } from "@/lib/api-client";
-import { canBook, EVENT_CATEGORIES, type EventCategory } from "@/lib/domain/rules";
-import { formatDate, formatPrice, formatTime } from "@/lib/format";
+import { EVENT_CATEGORIES, type EventCategory } from "@/lib/domain/rules";
 import { cn } from "@/lib/utils";
-import type { EventDto } from "@/lib/types";
 
 const QUICK_CITIES = ["Mumbai", "Bengaluru", "New Delhi"] as const;
 
@@ -542,71 +538,6 @@ function CategoryBrowse() {
   );
 }
 
-function FeaturedSpotlight({ event }: { event: EventDto }) {
-  const [detailOpen, setDetailOpen] = useState(false);
-  const [bookOpen, setBookOpen] = useState(false);
-  const media = getEventMedia(event);
-  const meta = CATEGORY_META[event.category];
-  const bookable = canBook(event);
-
-  return (
-    <div className="mb-7 overflow-hidden rounded-xl border border-border bg-card shadow-xs">
-      <div className="grid md:grid-cols-[1.2fr_1fr]">
-        <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[240px]">
-          <img src={media.url} alt={media.alt} className="h-full w-full object-cover" />
-          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-brand/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent">
-            <Sparkles className="h-3 w-3" /> Spotlight Event
-          </span>
-        </div>
-        <div className="flex flex-col justify-between p-6">
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <span className={cn("text-xs font-bold uppercase", meta.text)}>{meta.label}</span>
-              <span className="font-mono text-xs text-muted-foreground">{event.event_code}</span>
-            </div>
-            <h2 className="mt-2 text-2xl font-extrabold leading-tight">{event.name}</h2>
-            <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{event.description}</p>
-            <div className="mt-4 space-y-1 text-xs text-muted-foreground">
-              <div className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-primary" /> {event.venue}
-              </div>
-              <div>
-                {formatDate(event.starts_at)} · {formatTime(event.starts_at)} ·{" "}
-                <span className="font-semibold text-foreground">
-                  {event.seats_available} seats left
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-            <div>
-              <span className="text-xs text-muted-foreground">Starting at </span>
-              <span className="font-display text-xl font-extrabold">
-                {formatPrice(event.ticket_price)}
-              </span>
-            </div>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={() => setDetailOpen(true)}>
-                Details
-              </Button>
-              <Button size="sm" disabled={!bookable} onClick={() => setBookOpen(true)}>
-                Book tickets <ArrowUpRight className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <EventDetailDialog
-        event={event}
-        open={detailOpen}
-        onOpenChange={setDetailOpen}
-        onBook={() => setBookOpen(true)}
-      />
-      {bookable && <BookDialog event={event} open={bookOpen} onOpenChange={setBookOpen} />}
-    </div>
-  );
-}
-
 const VALID_SORTS: EventSort[] = ["soonest", "price_asc", "price_desc", "seats_desc"];
 
 function readFilters(params: URLSearchParams): FilterValues {
@@ -677,11 +608,8 @@ function Dashboard() {
     setSearchParams(params, { replace: true });
   };
 
-  const spotlight = !hasFilters && data && data.length > 0 ? data[0] : undefined;
-
   return (
     <div className="mx-auto max-w-7xl px-4 pb-12 pt-7 sm:px-6">
-      {spotlight && <FeaturedSpotlight event={spotlight} />}
       <EventFilters value={search} onChange={onChange} />
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
