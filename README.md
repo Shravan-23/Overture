@@ -119,7 +119,20 @@ The latest full test suite passed **50 of 50 tests** (35 backend unit & Supertes
 
 ## Screenshots
 
-_Add screenshots of the event dashboard, booking modal, My Bookings page, and Admin console before final submission._
+### Event Discovery & Calendar View
+| Hero Carousel & Filters | Member Event Grid | Interactive Calendar View |
+| :---: | :---: | :---: |
+| ![Hero Carousel & Dashboard](docs/screenshots/01-hero-dashboard.jpg) | ![Member Event Grid](docs/screenshots/04-member-event-grid.jpg) | ![Interactive Calendar View](docs/screenshots/09-calendar-view.png) |
+
+### Booking, Digital QR Pass & Cancellation
+| Booking Confirmation | Digital QR Ticket Pass | My Bookings & Footer | Cancel Confirmation |
+| :---: | :---: | :---: | :---: |
+| ![Booking Confirmation](docs/screenshots/05-booking-confirmation.jpg) | ![Digital QR Ticket Pass](docs/screenshots/07-qr-ticket-pass.png) | ![My Bookings](docs/screenshots/06-my-bookings.png) | ![Cancel Booking](docs/screenshots/08-cancel-booking.png) |
+
+### Admin Event Operations Console
+| Manage Events Dashboard | Create New Event Modal |
+| :---: | :---: |
+| ![Manage Events](docs/screenshots/02-admin-manage-events.png) | ![Create Event Modal](docs/screenshots/03-admin-create-event.png) |
 
 ## My AI Usage
 
