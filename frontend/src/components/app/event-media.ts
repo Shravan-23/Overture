@@ -13,14 +13,14 @@ export const EVENT_MEDIA: Record<EventCategory, EventMedia> = {
 };
 
 export const EVENT_PHOTOS: Record<string, EventMedia> = {
-  "THR-COM-08": { url: "/images/standup.jpg", alt: "Microphone on a stand-up comedy stage" },
-  "THR-HAM-04": { url: "/images/theatre-stage.jpg", alt: "Theatre performers on stage" },
-  "CNC-NEON-01": { url: "/images/neon.jpg", alt: "Open-air electronic synth festival at night" },
-  "CNC-JAZZ-05": { url: "/images/jazz.jpg", alt: "Brass and jazz quartet performing live" },
-  "SPT-IPL-03": { url: "/images/sports.jpg", alt: "Floodlit stadium with spectators" },
-  "SPT-MAR-06": { url: "/images/marathon.jpg", alt: "Runners at dawn in a coastal half marathon" },
-  "CNF-DEVX-02": { url: "/images/conference.jpg", alt: "Audience attending a technology conference" },
-  "CNF-PRD-07": { url: "/images/workshop.jpg", alt: "Designers collaborating at a product workshop" },
+  "THR-SAMAY-27": { url: "/images/standup.jpg", alt: "Stand-up comedy stage under spotlights" },
+  "THR-NMACC-27": { url: "/images/theatre-stage.jpg", alt: "Grand theatre musical performance" },
+  "CNC-LOLLA-27": { url: "/images/neon.jpg", alt: "Lollapalooza stadium festival crowd under concert lights" },
+  "CNC-FOO-27": { url: "/images/concert.jpg", alt: "Live rock arena concert under stage lights" },
+  "SPT-IPL-27": { url: "/images/sports.jpg", alt: "Floodlit Chinnaswamy Stadium IPL night match" },
+  "SPT-MAR-27": { url: "/images/marathon.jpg", alt: "Runners at Tata Mumbai Marathon" },
+  "CNF-MLDS-27": { url: "/images/conference.jpg", alt: "Developers at MLDS AI conference" },
+  "CNF-GIDS-27": { url: "/images/workshop.jpg", alt: "Engineers collaborating at developer summit" },
 };
 
 function escapeXml(value: string): string {

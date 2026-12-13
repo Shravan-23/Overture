@@ -12,8 +12,8 @@ describe("event media resolution", () => {
   it("resolves known event codes to their editorial photo", () => {
     const media = getEventMedia({
       id: "ab0eca24-129a-43dc-9d0d-579bc3d05717",
-      event_code: "CNC-NEON-01",
-      name: "Neon Horizon Live Tour",
+      event_code: "CNC-LOLLA-27",
+      name: "Lollapalooza India 2027",
     });
     expect(media.url).toBe("/images/neon.jpg");
   });
