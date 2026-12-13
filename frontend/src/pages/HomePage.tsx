@@ -6,6 +6,8 @@ import {
   CalendarDays,
   CalendarPlus,
   CalendarX2,
+  ChevronLeft,
+  ChevronRight,
   LayoutGrid,
   MapPin,
   QrCode,
@@ -32,6 +34,39 @@ import type { EventDto } from "@/lib/types";
 
 const QUICK_CITIES = ["Mumbai", "Bengaluru", "New Delhi"] as const;
 
+const HERO_SLIDES = [
+  {
+    badge: "INDIA'S BIGGEST MUSIC FESTIVAL",
+    title: "Lollapalooza India 2027",
+    subtitle: "Mahalaxmi Race Course, Mumbai · 23 Jan 2027",
+    description:
+      "Two days of global headliners, indie artists, and massive open-air stage productions.",
+    price: "₹6,999",
+    image: "/images/neon.jpg",
+    ctaLink: "/?category=concert",
+  },
+  {
+    badge: "VALENTINE'S STADIUM SPECIAL",
+    title: "Arijit Singh Live in Concert",
+    subtitle: "DY Patil Stadium, Navi Mumbai · 14 Feb 2027",
+    description:
+      "Experience Arijit Singh live under the stars with a 40-piece symphony orchestra.",
+    price: "₹4,999",
+    image: "/images/arijit.jpg",
+    ctaLink: "/?category=concert",
+  },
+  {
+    badge: "SEASON 20 OPENER",
+    title: "IPL 2027: RCB vs MI",
+    subtitle: "M. Chinnaswamy Stadium, Bengaluru · 10 Mar 2027",
+    description:
+      "High-voltage T20 clash under Bengaluru floodlights with full hospitality stands.",
+    price: "₹3,500",
+    image: "/images/sports.jpg",
+    ctaLink: "/?category=sports",
+  },
+];
+
 const LANDING_HIGHLIGHTS = [
   {
     code: "CNC-LOLLA-27",
@@ -41,6 +76,15 @@ const LANDING_HIGHLIGHTS = [
     city: "Mahalaxmi Race Course, Mumbai",
     price: "₹6,999",
     image: "/images/neon.jpg",
+  },
+  {
+    code: "CNC-ARIJIT-27",
+    title: "Arijit Singh Live in Concert",
+    category: "concert" as EventCategory,
+    date: "14 Feb 2027",
+    city: "DY Patil Stadium, Navi Mumbai",
+    price: "₹4,999",
+    image: "/images/arijit.jpg",
   },
   {
     code: "CNC-FOO-27",
@@ -97,24 +141,6 @@ const LANDING_HIGHLIGHTS = [
     image: "/images/conference.jpg",
   },
   {
-    code: "CNF-GIDS-27",
-    title: "Great International Developer Summit",
-    category: "conference" as EventCategory,
-    date: "27 Apr 2027",
-    city: "J.N. Tata Auditorium, Bengaluru",
-    price: "₹4,499",
-    image: "/images/workshop.jpg",
-  },
-  {
-    code: "CNC-ARIJIT-27",
-    title: "Arijit Singh Live in Concert",
-    category: "concert" as EventCategory,
-    date: "14 Feb 2027",
-    city: "DY Patil Stadium, Navi Mumbai",
-    price: "₹4,999",
-    image: "/images/arijit.jpg",
-  },
-  {
     code: "THR-ZAKIR-27",
     title: "Zakir Khan: Tathastu Live",
     category: "theatre" as EventCategory,
@@ -133,6 +159,15 @@ const LANDING_HIGHLIGHTS = [
     image: "/images/wankhede.jpg",
   },
   {
+    code: "CNF-GIDS-27",
+    title: "Great International Developer Summit",
+    category: "conference" as EventCategory,
+    date: "27 Apr 2027",
+    city: "J.N. Tata Auditorium, Bengaluru",
+    price: "₹4,499",
+    image: "/images/workshop.jpg",
+  },
+  {
     code: "CNF-KUBE-27",
     title: "KubeCon + CloudNativeCon India",
     category: "conference" as EventCategory,
@@ -143,45 +178,103 @@ const LANDING_HIGHLIGHTS = [
   },
 ];
 
-function DiscoverCover({ signedIn }: { signedIn: boolean }) {
+const PREMIERE_PICKS = [
+  LANDING_HIGHLIGHTS[1],
+  LANDING_HIGHLIGHTS[4],
+  LANDING_HIGHLIGHTS[8],
+  LANDING_HIGHLIGHTS[9],
+];
+
+function HeroCarousel({ signedIn }: { signedIn: boolean }) {
+  const [index, setIndex] = useState(0);
+  const slide = HERO_SLIDES[index];
+  const step = (delta: number) =>
+    setIndex((prev) => (prev + delta + HERO_SLIDES.length) % HERO_SLIDES.length);
+
   return (
     <section className="relative isolate overflow-hidden bg-brand text-brand-foreground">
       <img
-        src={EVENT_MEDIA.concert.url}
-        alt={EVENT_MEDIA.concert.alt}
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        src={slide.image}
+        alt={slide.title}
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-center transition-all duration-500"
       />
       <div className="event-cover-overlay absolute inset-0 -z-10" />
-      <div className="mx-auto flex min-h-[260px] max-w-7xl items-center px-4 py-10 sm:px-6">
+      <div className="mx-auto flex min-h-[290px] max-w-7xl items-center justify-between gap-4 px-4 py-10 sm:px-6">
         <div className="max-w-xl">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Live across India · 2027 Season
+          <p className="inline-flex items-center gap-2 rounded-full bg-black/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent">
+            <Sparkles className="h-3 w-3" /> {slide.badge}
           </p>
-          <h1 className="mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">
-            Discover live events<span className="text-accent">.</span>
+          <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">
+            {slide.title}
+            <span className="text-accent">.</span>
           </h1>
-          <p className="mt-3 max-w-md text-sm leading-6 text-brand-muted">
-            From stadium concerts and IPL openers to sold-out comedy tours and AI summits. Find
-            your next unforgettable experience with Overture.
+          <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-accent">
+            {slide.subtitle}
           </p>
-          {!signedIn && (
-            <div className="mt-5 flex flex-wrap gap-3">
+          <p className="mt-2 max-w-md text-sm leading-6 text-brand-muted">{slide.description}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            {!signedIn ? (
+              <>
+                <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
+                  <Link to="/login">
+                    Book from {slide.price} <ArrowRight />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-brand-foreground/25 bg-transparent text-brand-foreground hover:bg-brand-foreground/10"
+                >
+                  <Link to="/register">Create account</Link>
+                </Button>
+              </>
+            ) : (
               <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
-                <Link to="/register">
-                  Explore & book <ArrowRight />
+                <Link to={slide.ctaLink}>
+                  Explore category <ArrowRight />
                 </Link>
               </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="border-brand-foreground/25 bg-transparent text-brand-foreground hover:bg-brand-foreground/10"
-              >
-                <Link to="/login">Sign in</Link>
-              </Button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
+
+        <div className="hidden items-center gap-2 sm:flex">
+          <Button
+            type="button"
+            size="icon"
+            variant="outline"
+            aria-label="Previous highlight"
+            onClick={() => step(-1)}
+            className="h-10 w-10 rounded-full border-brand-foreground/25 bg-black/30 text-brand-foreground hover:bg-black/50"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </Button>
+          <Button
+            type="button"
+            size="icon"
+            variant="outline"
+            aria-label="Next highlight"
+            onClick={() => step(1)}
+            className="h-10 w-10 rounded-full border-brand-foreground/25 bg-black/30 text-brand-foreground hover:bg-black/50"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </Button>
+        </div>
+      </div>
+
+      <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 pb-4 sm:px-6">
+        {HERO_SLIDES.map((s, i) => (
+          <button
+            key={s.title}
+            type="button"
+            aria-label={`Show ${s.title}`}
+            onClick={() => setIndex(i)}
+            className={cn(
+              "h-1.5 rounded-full transition-all",
+              i === index ? "w-8 bg-accent" : "w-2.5 bg-brand-foreground/35",
+            )}
+          />
+        ))}
       </div>
     </section>
   );
@@ -189,174 +282,261 @@ function DiscoverCover({ signedIn }: { signedIn: boolean }) {
 
 export function HomePage() {
   const { ready, session } = useAuth();
-  if (!ready) return <Skeleton className="h-[260px] w-full rounded-none" />;
+  if (!ready) return <Skeleton className="h-[290px] w-full rounded-none" />;
   return (
     <>
-      <DiscoverCover signedIn={!!session} />
+      <HeroCarousel signedIn={!!session} />
       {session ? <Dashboard /> : <CategoryBrowse />}
     </>
   );
 }
 
 function CategoryBrowse() {
-  const [selectedCat, setSelectedCat] = useState<EventCategory | "all">("all");
-  const visibleHighlights =
-    selectedCat === "all"
-      ? LANDING_HIGHLIGHTS
-      : LANDING_HIGHLIGHTS.filter((item) => item.category === selectedCat);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawCat = searchParams.get("category");
+  const selectedCat: EventCategory | "all" = EVENT_CATEGORIES.includes(rawCat as EventCategory)
+    ? (rawCat as EventCategory)
+    : "all";
+  const q = searchParams.get("q")?.trim().toLowerCase() ?? "";
+  const venue = searchParams.get("venue")?.trim().toLowerCase() ?? "";
+
+  const visibleHighlights = LANDING_HIGHLIGHTS.filter((item) => {
+    if (selectedCat !== "all" && item.category !== selectedCat) return false;
+    if (venue && !item.city.toLowerCase().includes(venue)) return false;
+    if (
+      q &&
+      !item.title.toLowerCase().includes(q) &&
+      !item.city.toLowerCase().includes(q) &&
+      !item.code.toLowerCase().includes(q)
+    ) {
+      return false;
+    }
+    return true;
+  });
+
+  const setCat = (cat: EventCategory | "all") => {
+    const params = new URLSearchParams(searchParams);
+    if (cat === "all") params.delete("category");
+    else params.set("category", cat);
+    setSearchParams(params, { replace: true });
+  };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6">
-      <section id="events">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold uppercase text-primary">Trending in India</p>
-            <h2 className="mt-1 text-2xl font-extrabold">All upcoming live events</h2>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <Button
-              type="button"
-              size="sm"
-              variant={selectedCat === "all" ? "default" : "outline"}
-              onClick={() => setSelectedCat("all")}
-            >
-              All
-            </Button>
-            {EVENT_CATEGORIES.map((c) => (
+    <div>
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6">
+        <section id="events">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase text-primary">Recommended for you</p>
+              <h2 className="mt-1 text-2xl font-extrabold">All upcoming live events</h2>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
               <Button
-                key={c}
                 type="button"
                 size="sm"
-                variant={selectedCat === c ? "default" : "outline"}
-                onClick={() => setSelectedCat(c)}
+                variant={selectedCat === "all" ? "default" : "outline"}
+                onClick={() => setCat("all")}
               >
-                {CATEGORY_META[c].label}
+                All ({LANDING_HIGHLIGHTS.length})
               </Button>
+              {EVENT_CATEGORIES.map((c) => (
+                <Button
+                  key={c}
+                  type="button"
+                  size="sm"
+                  variant={selectedCat === c ? "default" : "outline"}
+                  onClick={() => setCat(c)}
+                >
+                  {CATEGORY_META[c].label}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          {visibleHighlights.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-border bg-card py-12 text-center">
+              <CalendarX2 className="mx-auto h-8 w-8 text-muted-foreground" />
+              <p className="mt-3 font-bold">No matching shows found</p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="mt-3"
+                onClick={() => setSearchParams(new URLSearchParams(), { replace: true })}
+              >
+                Reset filters
+              </Button>
+            </div>
+          ) : (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {visibleHighlights.map((item) => {
+                const meta = CATEGORY_META[item.category];
+                return (
+                  <Link
+                    key={item.code}
+                    to="/login"
+                    className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-glow"
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden bg-brand">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 pb-2.5 pt-6 text-[11px] font-semibold text-white">
+                        {item.date}
+                      </div>
+                    </div>
+                    <div className="flex flex-1 flex-col p-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={cn("text-[11px] font-bold uppercase", meta.text)}>
+                          {meta.label}
+                        </span>
+                        <span className="font-mono text-[10px] text-muted-foreground">
+                          {item.code}
+                        </span>
+                      </div>
+                      <h3 className="mt-1 line-clamp-1 font-extrabold group-hover:text-primary">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                        <MapPin className="h-3.5 w-3.5 shrink-0" />
+                        <span className="truncate">{item.city}</span>
+                      </p>
+                      <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-sm">
+                        <span className="font-extrabold">{item.price}</span>
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                          Book tickets <ArrowUpRight className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        <section>
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="text-xs font-bold uppercase text-muted-foreground">
+                The best of live entertainment
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold">Explore by category</h2>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {EVENT_CATEGORIES.map((c) => (
+              <Link
+                to={`/?category=${c}`}
+                key={c}
+                className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-brand text-brand-foreground"
+              >
+                <img
+                  src={EVENT_MEDIA[c].url}
+                  alt={EVENT_MEDIA[c].alt}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="auth-cover-overlay absolute inset-0" />
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
+                  <span className="text-base font-bold sm:text-xl">{CATEGORY_META[c].label}</span>
+                  <ArrowUpRight className="h-5 w-5" />
+                </div>
+              </Link>
             ))}
           </div>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {visibleHighlights.map((item) => {
-            const meta = CATEGORY_META[item.category];
-            return (
+        </section>
+      </div>
+
+      {/* BookMyShow-style Dark Editorial Spotlight Band */}
+      <section className="bg-brand py-12 text-brand-foreground">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
+                <Sparkles className="h-3.5 w-3.5" /> Overture Premiere
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold">Headliners &amp; Stadium Specials</h2>
+            </div>
+            <Button asChild variant="secondary" size="sm">
+              <Link to="/login">
+                Sign in to reserve <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PREMIERE_PICKS.map((item) => (
               <Link
                 key={item.code}
                 to="/login"
-                className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-glow"
+                className="group overflow-hidden rounded-lg border border-brand-foreground/15 bg-black/20 transition-colors hover:border-accent/60"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-brand">
+                <div className="aspect-[16/10] overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.title}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute left-3 top-3 rounded bg-card/95 px-2 py-0.5 text-[11px] font-bold text-primary shadow-xs">
-                    {item.date}
-                  </span>
                 </div>
-                <div className="flex flex-1 flex-col p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className={cn("text-[11px] font-bold uppercase", meta.text)}>
-                      {meta.label}
-                    </span>
-                    <span className="font-mono text-[10px] text-muted-foreground">{item.code}</span>
-                  </div>
-                  <h3 className="mt-1 line-clamp-1 font-extrabold group-hover:text-primary">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                    <MapPin className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">{item.city}</span>
-                  </p>
-                  <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-sm">
-                    <span className="font-extrabold">{item.price}</span>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                      Book tickets <ArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
+                <div className="p-4">
+                  <div className="text-[11px] font-bold uppercase text-accent">{item.date}</div>
+                  <h3 className="mt-1 truncate font-bold text-brand-foreground">{item.title}</h3>
+                  <p className="mt-1 truncate text-xs text-brand-muted">{item.city}</p>
                 </div>
               </Link>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </section>
 
-      <section>
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-xs font-bold uppercase text-muted-foreground">
-              Find your kind of live
-            </p>
-            <h2 className="mt-1 text-2xl font-extrabold">Explore by category</h2>
+      <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6">
+        <section className="grid gap-6 rounded-xl border border-border bg-card p-6 sm:grid-cols-3">
+          <div className="flex items-start gap-3">
+            <QrCode className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <div>
+              <h3 className="text-sm font-bold">Instant QR Ticket Pass</h3>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                Every confirmed booking generates a digital pass with a unique entry reference.
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {EVENT_CATEGORIES.map((c) => (
-            <Link
-              to="/register"
-              key={c}
-              className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-brand text-brand-foreground"
-            >
-              <img
-                src={EVENT_MEDIA[c].url}
-                alt={EVENT_MEDIA[c].alt}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="auth-cover-overlay absolute inset-0" />
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
-                <span className="text-base font-bold sm:text-xl">{CATEGORY_META[c].label}</span>
-                <ArrowUpRight className="h-5 w-5" />
-              </div>
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <div>
+              <h3 className="text-sm font-bold">Atomic Seat Protection</h3>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                Database transactions guarantee zero overselling and instant seat release on cancel.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <CalendarPlus className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <div>
+              <h3 className="text-sm font-bold">Google Calendar Sync</h3>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                Add any confirmed show directly to your Google Calendar in a single click.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+          <div className="flex items-center gap-3">
+            <Ticket className="h-6 w-6 text-primary" />
+            <div>
+              <h3 className="font-bold">Your next experience is waiting.</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Create an account in seconds to browse live seat availability and book.
+              </p>
+            </div>
+          </div>
+          <Button asChild>
+            <Link to="/register">
+              Create an account <ArrowRight />
             </Link>
-          ))}
+          </Button>
         </div>
-      </section>
-
-      <section className="grid gap-6 rounded-xl border border-border bg-card p-6 sm:grid-cols-3">
-        <div className="flex items-start gap-3">
-          <QrCode className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-          <div>
-            <h3 className="text-sm font-bold">Instant QR Ticket Pass</h3>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              Every confirmed booking generates a digital pass with a unique entry reference.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-          <div>
-            <h3 className="text-sm font-bold">Atomic Seat Protection</h3>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              Database transactions guarantee zero overselling and instant seat release on cancel.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-start gap-3">
-          <CalendarPlus className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-          <div>
-            <h3 className="text-sm font-bold">Google Calendar Sync</h3>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              Add any confirmed show directly to your Google Calendar in a single click.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
-        <div className="flex items-center gap-3">
-          <Ticket className="h-6 w-6 text-primary" />
-          <div>
-            <h3 className="font-bold">Your next experience is waiting.</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Create an account in seconds to browse live seat availability and book.
-            </p>
-          </div>
-        </div>
-        <Button asChild>
-          <Link to="/register">
-            Create an account <ArrowRight />
-          </Link>
-        </Button>
       </div>
     </div>
   );

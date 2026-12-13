@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/hooks/use-auth";
 import { Header } from "@/components/app/Header";
+import { Footer } from "@/components/app/Footer";
 import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
 import { RegisterPage } from "@/pages/RegisterPage";
@@ -57,15 +58,7 @@ export function App() {
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </main>
-            <footer className="border-t border-border bg-card py-6 text-xs text-muted-foreground">
-              <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
-                <span className="font-semibold text-primary">
-                  overture<span className="text-accent">.</span>
-                </span>
-                <span>Concerts · Conferences · Sports · Theatre</span>
-                <span>© {new Date().getFullYear()} Overture</span>
-              </div>
-            </footer>
+            <Footer />
           </div>
           <Toaster richColors position="top-center" />
         </AuthProvider>
