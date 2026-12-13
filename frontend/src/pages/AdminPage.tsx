@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, Download, Pencil, Plus, Search, Trash2, Armchair, Ban, Layers } from "lucide-react";
+import {
+  CalendarDays,
+  CalendarX2,
+  Download,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+  Armchair,
+  Ban,
+  Layers,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,12 +38,32 @@ import { RequireAuth } from "@/components/app/RequireAuth";
 import { EventFormDialog } from "@/components/app/EventFormDialog";
 import { AddSeatsDialog } from "@/components/app/AddSeatsDialog";
 import { CATEGORY_META } from "@/components/app/category";
+import { getEventMedia } from "@/components/app/event-media";
 import { api } from "@/lib/api-client";
 import { hasStarted } from "@/lib/domain/rules";
 import { downloadEventsCsv } from "@/lib/csv";
 import { formatDate, formatPrice, formatTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { EventDto } from "@/lib/types";
+
+type StatusFilter = "all" | "upcoming" | "low" | "sold_out" | "past";
+
+const STATUS_TABS: { key: StatusFilter; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "upcoming", label: "Upcoming" },
+  { key: "low", label: "Low seats" },
+  { key: "sold_out", label: "Sold out" },
+  { key: "past", label: "Past" },
+];
+
+function matchesStatus(event: EventDto, status: StatusFilter): boolean {
+  const started = hasStarted(event);
+  if (status === "upcoming") return !started;
+  if (status === "low") return !started && event.seats_available > 0 && event.seats_available <= 20;
+  if (status === "sold_out") return event.seats_available === 0;
+  if (status === "past") return started;
+  return true;
+}
 
 export function AdminPage() {
   return (
@@ -53,6 +84,7 @@ function AdminContent() {
   const [seatsFor, setSeatsFor] = useState<EventDto | null>(null);
   const [deleting, setDeleting] = useState<EventDto | null>(null);
   const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<StatusFilter>("all");
 
   const del = useMutation({
     mutationFn: (id: string) => api.deleteEvent(id),
@@ -66,24 +98,46 @@ function AdminContent() {
 
   const events = data ?? [];
   const normalizedQuery = query.trim().toLowerCase();
-  const filteredEvents = normalizedQuery
-    ? events.filter(
-        (e) =>
-          e.name.toLowerCase().includes(normalizedQuery) ||
-          e.event_code.toLowerCase().includes(normalizedQuery) ||
-          e.venue.toLowerCase().includes(normalizedQuery) ||
-          e.category.toLowerCase().includes(normalizedQuery),
-      )
-    : events;
+  const filteredEvents = events.filter((e) => {
+    if (!matchesStatus(e, status)) return false;
+    if (!normalizedQuery) return true;
+    return (
+      e.name.toLowerCase().includes(normalizedQuery) ||
+      e.event_code.toLowerCase().includes(normalizedQuery) ||
+      e.venue.toLowerCase().includes(normalizedQuery) ||
+      e.category.toLowerCase().includes(normalizedQuery)
+    );
+  });
+
+  const upcomingCount = events.filter((e) => !hasStarted(e)).length;
+  const soldOutCount = events.filter((e) => e.seats_available === 0).length;
+  const totalSeats = events.reduce((s, e) => s + e.seats_available, 0);
+
   const stats = [
-    { l: "Total events", v: events.length, i: Layers },
-    { l: "Upcoming", v: events.filter((e) => !hasStarted(e)).length, i: CalendarDays },
+    {
+      l: "Total events",
+      v: events.length,
+      sub: "Listed across all categories",
+      i: Layers,
+    },
+    {
+      l: "Upcoming",
+      v: upcomingCount,
+      sub: "Active for ticket sales",
+      i: CalendarDays,
+    },
     {
       l: "Seats open",
-      v: events.reduce((s, e) => s + e.seats_available, 0).toLocaleString("en-IN"),
+      v: totalSeats.toLocaleString("en-IN"),
+      sub: "Remaining capacity",
       i: Armchair,
     },
-    { l: "Sold out", v: events.filter((e) => e.seats_available === 0).length, i: Ban },
+    {
+      l: "Sold out",
+      v: soldOutCount,
+      sub: soldOutCount > 0 ? "Needs seat top-up" : "All events have seats",
+      i: Ban,
+    },
   ];
 
   return (
@@ -92,8 +146,8 @@ function AdminContent() {
         <div className="min-w-0">
           <p className="mb-2 text-xs font-bold uppercase text-primary">Event operations</p>
           <h1 className="text-3xl font-extrabold sm:text-4xl">Manage events</h1>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Your listings, availability and event details.
+          <p className="mt-2 text-sm text-muted-foreground">
+            Monitor seat inventory, update listings, and launch new experiences.
           </p>
         </div>
         <Button
@@ -105,40 +159,87 @@ function AdminContent() {
           <Plus className="h-4 w-4" /> New event
         </Button>
       </div>
-      <div className="mt-8 grid grid-cols-2 gap-y-6 border-y border-border py-6 lg:grid-cols-4">
-        {stats.map(({ l, v, i: I }) => (
-          <div key={l} className="border-l border-border px-5 first:border-l-0">
-            <I className="h-5 w-5 text-primary" />
-            <div className="mt-3 font-display text-3xl font-bold">{v}</div>
-            <div className="text-sm text-muted-foreground">{l}</div>
+
+      <div className="mt-8 grid grid-cols-2 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        {stats.map(({ l, v, sub, i: I }) => (
+          <div key={l} className="p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                {l}
+              </span>
+              <I className="h-4 w-4 text-primary" />
+            </div>
+            <div className="mt-2 font-display text-3xl font-extrabold">{v}</div>
+            <div className="mt-1 text-xs text-muted-foreground">{sub}</div>
           </div>
         ))}
       </div>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <div className="relative w-full max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            aria-label="Filter admin events"
-            placeholder="Filter by name, code, venue or category…"
-            className="bg-card pl-9"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+
+      <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative w-full sm:w-72">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              aria-label="Filter admin events"
+              placeholder="Search name, code, venue…"
+              className="bg-card pl-9"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {STATUS_TABS.map((tab) => {
+              const active = status === tab.key;
+              return (
+                <Button
+                  key={tab.key}
+                  type="button"
+                  size="sm"
+                  variant={active ? "default" : "outline"}
+                  onClick={() => setStatus(tab.key)}
+                  className="h-9"
+                >
+                  {tab.label}
+                </Button>
+              );
+            })}
+          </div>
         </div>
         <Button
           variant="outline"
           disabled={filteredEvents.length === 0}
           onClick={() => downloadEventsCsv(filteredEvents)}
+          className="self-start lg:self-auto"
         >
           <Download className="h-4 w-4" /> Export CSV
         </Button>
       </div>
-      <div className="mt-4 overflow-hidden border-y border-border bg-card">
+
+      <div className="mt-4 overflow-hidden rounded-lg border border-border bg-card">
         {isLoading ? (
           <div className="space-y-2 p-4">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Skeleton key={i} className="h-12" />
+              <Skeleton key={i} className="h-14" />
             ))}
+          </div>
+        ) : filteredEvents.length === 0 ? (
+          <div className="px-6 py-14 text-center">
+            <CalendarX2 className="mx-auto h-9 w-9 text-muted-foreground" />
+            <h3 className="mt-3 text-lg font-bold">No events match your filter</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Try a different search term or reset the status filter.
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-4"
+              onClick={() => {
+                setQuery("");
+                setStatus("all");
+              }}
+            >
+              Clear filters
+            </Button>
           </div>
         ) : (
           <Table>
@@ -155,30 +256,69 @@ function AdminContent() {
             <TableBody>
               {filteredEvents.map((e) => {
                 const m = CATEGORY_META[e.category];
+                const media = getEventMedia(e);
+                const started = hasStarted(e);
+                const soldOut = e.seats_available === 0;
+                const low = !started && !soldOut && e.seats_available <= 20;
+
                 return (
-                  <TableRow key={e.id} className={cn(hasStarted(e) && "opacity-60")}>
-                    <TableCell className="max-w-[16rem]">
-                      <div className="truncate font-medium">{e.name}</div>
-                      <div className="font-mono text-[11px] text-muted-foreground">
-                        {e.event_code}
+                  <TableRow key={e.id} className={cn(started && "opacity-65")}>
+                    <TableCell className="max-w-[20rem]">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={media.url}
+                          alt={media.alt}
+                          className="hidden h-10 w-10 shrink-0 rounded-md object-cover sm:block"
+                        />
+                        <div className="min-w-0">
+                          <div className="truncate font-semibold">{e.name}</div>
+                          <div className="truncate font-mono text-[11px] text-muted-foreground">
+                            {e.event_code} · <span className="font-sans">{e.venue}</span>
+                          </div>
+                        </div>
                       </div>
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
-                      <span className={cn("rounded-full px-2.5 py-1 text-xs", m.bg, m.text)}>
+                      <span
+                        className={cn(
+                          "rounded-full px-2.5 py-1 text-xs font-medium",
+                          m.bg,
+                          m.text,
+                        )}
+                      >
                         {m.label}
                       </span>
                     </TableCell>
                     <TableCell className="hidden text-sm text-muted-foreground lg:table-cell">
                       {formatDate(e.starts_at)} · {formatTime(e.starts_at)}
                     </TableCell>
-                    <TableCell className="text-right">{formatPrice(e.ticket_price)}</TableCell>
-                    <TableCell
-                      className={cn(
-                        "text-right font-mono",
-                        e.seats_available === 0 && "text-destructive",
-                      )}
-                    >
-                      {e.seats_available}
+                    <TableCell className="text-right font-medium">
+                      {formatPrice(e.ticket_price)}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="inline-flex items-center justify-end gap-2">
+                        {soldOut ? (
+                          <span className="rounded-full bg-destructive/15 px-2 py-0.5 text-[11px] font-semibold text-destructive">
+                            Sold out
+                          </span>
+                        ) : started ? (
+                          <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                            Past
+                          </span>
+                        ) : low ? (
+                          <span className="rounded-full bg-accent/20 px-2 py-0.5 text-[11px] font-semibold text-accent-foreground">
+                            Low
+                          </span>
+                        ) : null}
+                        <span
+                          className={cn(
+                            "font-mono font-semibold",
+                            soldOut && "text-destructive",
+                          )}
+                        >
+                          {e.seats_available}
+                        </span>
+                      </div>
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
@@ -221,6 +361,7 @@ function AdminContent() {
           </Table>
         )}
       </div>
+
       <EventFormDialog event={editing} open={formOpen} onOpenChange={setFormOpen} />
       <AddSeatsDialog event={seatsFor} onClose={() => setSeatsFor(null)} />
       <AlertDialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)}>
@@ -245,4 +386,3 @@ function AdminContent() {
     </div>
   );
 }
-
