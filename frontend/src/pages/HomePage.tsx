@@ -105,6 +105,42 @@ const LANDING_HIGHLIGHTS = [
     price: "₹4,499",
     image: "/images/workshop.jpg",
   },
+  {
+    code: "CNC-ARIJIT-27",
+    title: "Arijit Singh Live in Concert",
+    category: "concert" as EventCategory,
+    date: "14 Feb 2027",
+    city: "DY Patil Stadium, Navi Mumbai",
+    price: "₹4,999",
+    image: "/images/arijit.jpg",
+  },
+  {
+    code: "THR-ZAKIR-27",
+    title: "Zakir Khan: Tathastu Live",
+    category: "theatre" as EventCategory,
+    date: "20 Mar 2027",
+    city: "Siri Fort Auditorium, New Delhi",
+    price: "₹1,799",
+    image: "/images/zakir.jpg",
+  },
+  {
+    code: "SPT-IND-27",
+    title: "India vs Australia T20I Clash",
+    category: "sports" as EventCategory,
+    date: "04 Apr 2027",
+    city: "Wankhede Stadium, Mumbai",
+    price: "₹2,999",
+    image: "/images/wankhede.jpg",
+  },
+  {
+    code: "CNF-KUBE-27",
+    title: "KubeCon + CloudNativeCon India",
+    category: "conference" as EventCategory,
+    date: "14 May 2027",
+    city: "BIEC Exhibition Centre, Bengaluru",
+    price: "₹5,999",
+    image: "/images/kubecon.jpg",
+  },
 ];
 
 function DiscoverCover({ signedIn }: { signedIn: boolean }) {

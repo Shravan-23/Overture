@@ -14,13 +14,17 @@ export const EVENT_MEDIA: Record<EventCategory, EventMedia> = {
 
 export const EVENT_PHOTOS: Record<string, EventMedia> = {
   "THR-SAMAY-27": { url: "/images/standup.jpg", alt: "Stand-up comedy stage under spotlights" },
+  "THR-ZAKIR-27": { url: "/images/zakir.jpg", alt: "Zakir Khan performing live on stage" },
   "THR-NMACC-27": { url: "/images/theatre-stage.jpg", alt: "Grand theatre musical performance" },
   "CNC-LOLLA-27": { url: "/images/neon.jpg", alt: "Lollapalooza stadium festival crowd under concert lights" },
+  "CNC-ARIJIT-27": { url: "/images/arijit.jpg", alt: "Arijit Singh performing live in concert" },
   "CNC-FOO-27": { url: "/images/concert.jpg", alt: "Live rock arena concert under stage lights" },
   "SPT-IPL-27": { url: "/images/sports.jpg", alt: "Floodlit Chinnaswamy Stadium IPL night match" },
+  "SPT-IND-27": { url: "/images/wankhede.jpg", alt: "Wankhede Stadium Mumbai night cricket match" },
   "SPT-MAR-27": { url: "/images/marathon.jpg", alt: "Runners at Tata Mumbai Marathon" },
   "CNF-MLDS-27": { url: "/images/conference.jpg", alt: "Developers at MLDS AI conference" },
   "CNF-GIDS-27": { url: "/images/workshop.jpg", alt: "Engineers collaborating at developer summit" },
+  "CNF-KUBE-27": { url: "/images/kubecon.jpg", alt: "KubeCon + CloudNativeCon keynote stage" },
 };
 
 function escapeXml(value: string): string {
