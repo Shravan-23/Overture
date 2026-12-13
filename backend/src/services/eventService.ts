@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import type { DatabaseSync, SQLInputValue } from "node:sqlite";
+import type { DbClient } from "../db/database.js";
 import { DomainError, mapDatabaseError } from "../domain/errors.js";
 import {
   parseEventInput,
@@ -22,32 +22,33 @@ export interface EventRecord {
 }
 
 export class EventService {
-  constructor(private readonly db: DatabaseSync) {}
+  constructor(private readonly db: DbClient) {}
 
-  listEvents(includePast = false): EventRecord[] {
+  async listEvents(includePast = false): Promise<EventRecord[]> {
     if (includePast) {
-      return this.db
-        .prepare("SELECT * FROM events ORDER BY starts_at ASC")
-        .all() as unknown as EventRecord[];
+      return this.db.all<EventRecord>("SELECT * FROM events ORDER BY starts_at ASC");
     }
     const now = new Date().toISOString();
-    return this.db
-      .prepare("SELECT * FROM events WHERE starts_at > ? ORDER BY starts_at ASC")
-      .all(now) as unknown as EventRecord[];
+    return this.db.all<EventRecord>(
+      "SELECT * FROM events WHERE starts_at > ? ORDER BY starts_at ASC",
+      [now],
+    );
   }
 
-  searchEvents(params: URLSearchParams): EventRecord[] {
+  async searchEvents(params: URLSearchParams): Promise<EventRecord[]> {
     const filters = parseSearchParams(params);
     const clauses: string[] = ["starts_at > ?"];
-    const values: SQLInputValue[] = [new Date().toISOString()];
+    const values: unknown[] = [new Date().toISOString()];
 
     if (filters.q) {
-      clauses.push("(name LIKE ? OR venue LIKE ? OR event_code LIKE ?)");
+      clauses.push(
+        "(LOWER(name) LIKE LOWER(?) OR LOWER(venue) LIKE LOWER(?) OR LOWER(event_code) LIKE LOWER(?))",
+      );
       const pattern = `%${filters.q}%`;
       values.push(pattern, pattern, pattern);
     }
     if (filters.venue) {
-      clauses.push("venue LIKE ?");
+      clauses.push("LOWER(venue) LIKE LOWER(?)");
       values.push(`%${filters.venue}%`);
     }
     if (filters.category) {
@@ -59,7 +60,6 @@ export class EventService {
       values.push(new Date(filters.from).toISOString());
     }
     if (filters.to) {
-      // Include the entire "to" date when a YYYY-MM-DD date string is supplied
       const end = new Date(filters.to);
       if (/^\d{4}-\d{2}-\d{2}$/.test(filters.to)) {
         end.setUTCHours(23, 59, 59, 999);
@@ -77,21 +77,19 @@ export class EventService {
     }
 
     const sql = `SELECT * FROM events WHERE ${clauses.join(" AND ")} ORDER BY starts_at ASC`;
-    return this.db.prepare(sql).all(...values) as unknown as EventRecord[];
+    return this.db.all<EventRecord>(sql, values);
   }
 
-  createEvent(body: unknown): EventRecord {
+  async createEvent(body: unknown): Promise<EventRecord> {
     const input = parseEventInput(body, false);
     const id = crypto.randomUUID();
     const createdAt = new Date().toISOString();
 
     try {
-      this.db
-        .prepare(
-          `INSERT INTO events (id, event_code, name, venue, category, starts_at, ticket_price, seats_available, description, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        )
-        .run(
+      await this.db.run(
+        `INSERT INTO events (id, event_code, name, venue, category, starts_at, ticket_price, seats_available, description, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
           id,
           input.event_code!,
           input.name!,
@@ -102,7 +100,8 @@ export class EventService {
           input.seats_available!,
           input.description ?? "",
           createdAt,
-        );
+        ],
+      );
     } catch (err) {
       throw mapDatabaseError(err);
     }
@@ -110,8 +109,8 @@ export class EventService {
     return this.getByIdOrThrow(id);
   }
 
-  updateEvent(id: string, body: unknown): EventRecord {
-    this.getByIdOrThrow(id);
+  async updateEvent(id: string, body: unknown): Promise<EventRecord> {
+    await this.getByIdOrThrow(id);
     const patch = parseEventInput(body, true);
     const entries = Object.entries(patch);
     if (entries.length === 0) {
@@ -119,10 +118,10 @@ export class EventService {
     }
 
     const sets = entries.map(([col]) => `${col} = ?`).join(", ");
-    const values = entries.map(([, val]) => val as SQLInputValue);
+    const values = entries.map(([, val]) => val);
 
     try {
-      this.db.prepare(`UPDATE events SET ${sets} WHERE id = ?`).run(...values, id);
+      await this.db.run(`UPDATE events SET ${sets} WHERE id = ?`, [...values, id]);
     } catch (err) {
       throw mapDatabaseError(err);
     }
@@ -130,36 +129,31 @@ export class EventService {
     return this.getByIdOrThrow(id);
   }
 
-  deleteEvent(id: string): void {
-    const result = this.db.prepare("DELETE FROM events WHERE id = ?").run(id);
+  async deleteEvent(id: string): Promise<void> {
+    const result = await this.db.run("DELETE FROM events WHERE id = ?", [id]);
     if (result.changes === 0) {
       throw new DomainError("NOT_FOUND", "Event not found.", 404);
     }
   }
 
-  addSeats(id: string, seatsInput: unknown): EventRecord {
+  async addSeats(id: string, seatsInput: unknown): Promise<EventRecord> {
     const seats = validateSeatsToAdd(seatsInput);
-    this.db.exec("BEGIN IMMEDIATE");
-    try {
-      const event = this.getByIdOrThrow(id);
+    return this.db.transaction(async (tx) => {
+      const event = await tx.get<EventRecord>("SELECT * FROM events WHERE id = ?", [id]);
+      if (!event) {
+        throw new DomainError("NOT_FOUND", "Event not found.", 404);
+      }
       const updatedSeats = event.seats_available + seats;
-      this.db.prepare("UPDATE events SET seats_available = ? WHERE id = ?").run(updatedSeats, id);
-      this.db.exec("COMMIT");
+      await tx.run("UPDATE events SET seats_available = ? WHERE id = ?", [updatedSeats, id]);
       return { ...event, seats_available: updatedSeats };
-    } catch (err) {
-      this.db.exec("ROLLBACK");
-      throw err;
-    }
+    });
   }
 
-  private getByIdOrThrow(id: string): EventRecord {
-    const row = this.db.prepare("SELECT * FROM events WHERE id = ?").get(id) as
-      | EventRecord
-      | undefined;
+  private async getByIdOrThrow(id: string): Promise<EventRecord> {
+    const row = await this.db.get<EventRecord>("SELECT * FROM events WHERE id = ?", [id]);
     if (!row) {
       throw new DomainError("NOT_FOUND", "Event not found.", 404);
     }
     return row;
   }
 }
-

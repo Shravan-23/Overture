@@ -1,9 +1,9 @@
 import { Router } from "express";
-import type { DatabaseSync } from "node:sqlite";
+import type { DbClient } from "../db/database.js";
 import { requireAuth } from "../middleware/auth.js";
 import { AuthService } from "../services/authService.js";
 
-export function createAuthRoutes(db: DatabaseSync): Router {
+export function createAuthRoutes(db: DbClient): Router {
   const router = Router();
   const authService = new AuthService(db);
 
@@ -25,9 +25,9 @@ export function createAuthRoutes(db: DatabaseSync): Router {
     }
   });
 
-  router.get("/me", requireAuth, (req, res, next) => {
+  router.get("/me", requireAuth, async (req, res, next) => {
     try {
-      const me = authService.getMe(req.user!.id);
+      const me = await authService.getMe(req.user!.id);
       res.status(200).json(me);
     } catch (err) {
       next(err);
@@ -36,4 +36,3 @@ export function createAuthRoutes(db: DatabaseSync): Router {
 
   return router;
 }
-

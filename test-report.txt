@@ -1,9 +1,9 @@
 ﻿=== BACKEND TEST SUITE ===
 
-[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Incubyte/encore/backend[39m
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Incubyte/overture/backend[39m
 
  [32m✓[39m tests/domain.test.ts[2m > [22mticket count validation[2m > [22maccepts a whole number within available seats[32m 2[2mms[22m[39m
- [32m✓[39m tests/domain.test.ts[2m > [22mticket count validation[2m > [22mrejects invalid ticket count: 0[32m 2[2mms[22m[39m
+ [32m✓[39m tests/domain.test.ts[2m > [22mticket count validation[2m > [22mrejects invalid ticket count: 0[32m 1[2mms[22m[39m
  [32m✓[39m tests/domain.test.ts[2m > [22mticket count validation[2m > [22mrejects invalid ticket count: -1[32m 0[2mms[22m[39m
  [32m✓[39m tests/domain.test.ts[2m > [22mticket count validation[2m > [22mrejects invalid ticket count: 1.5[32m 0[2mms[22m[39m
  [32m✓[39m tests/domain.test.ts[2m > [22mticket count validation[2m > [22mrejects invalid ticket count: 2[32m 0[2mms[22m[39m
@@ -25,56 +25,56 @@
  [32m✓[39m tests/domain.test.ts[2m > [22madd seats validation[2m > [22mrejects 10[32m 0[2mms[22m[39m
  [32m✓[39m tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mnormalises event codes to uppercase[32m 5[2mms[22m[39m
  [32m✓[39m tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mrejects unknown categories[32m 1[2mms[22m[39m
- [32m✓[39m tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mrejects negative seat counts[32m 1[2mms[22m[39m
- [32m✓[39m tests/domain.test.ts[2m > [22mevent input parsing[2m > [22msupports partial updates[32m 2[2mms[22m[39m
+ [32m✓[39m tests/domain.test.ts[2m > [22mevent input parsing[2m > [22mrejects negative seat counts[32m 0[2mms[22m[39m
+ [32m✓[39m tests/domain.test.ts[2m > [22mevent input parsing[2m > [22msupports partial updates[32m 3[2mms[22m[39m
  [32m✓[39m tests/domain.test.ts[2m > [22msearch parameter parsing[2m > [22mdrops empty values and coerces numeric prices[32m 1[2mms[22m[39m
  [32m✓[39m tests/domain.test.ts[2m > [22msearch parameter parsing[2m > [22mrejects minPrice greater than maxPrice[32m 0[2mms[22m[39m
-node.exe : (node:17904) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+node.exe : (node:32136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 At line:1 char:1
 + & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:17904) Ex...nge at any time:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:32136) Ex...nge at any time:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 (Use `node --trace-warnings ...` to show where the warning was created)
- [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mregisters public signups strictly as standard users[33m 465[2mms[22m[39m
- [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mrejects duplicate email registration with 409[33m 372[2mms[22m[39m
- [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mlogs in an existing user with valid credentials and rejects invalid ones[33m 474[2mms[22m[39m
- [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mreturns the appropriate role on unified /api/auth/login for admin and member[33m 485[2mms[22m[39m
- [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mprotects /api/events without a valid JWT[32m 147[2mms[22m[39m
- [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mEvents Management & Search[2m > [22mallows admin to create, update, add seats, and delete events while blocking non-admins[33m 420[2mms[22m[39m
- [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mbooks tickets, decreases seats, computes total price, and cancels returning seats[33m 579[2mms[22m[39m
- [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mrejects booking past events[33m 380[2mms[22m[39m
+ [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mregisters public signups strictly as standard users[33m 570[2mms[22m[39m
+ [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mrejects duplicate email registration with 409[33m 393[2mms[22m[39m
+ [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mlogs in an existing user with valid credentials and rejects invalid ones[33m 508[2mms[22m[39m
+ [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mreturns the appropriate role on unified /api/auth/login for admin and member[33m 507[2mms[22m[39m
+ [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mAuthentication & Roles[2m > [22mprotects /api/events without a valid JWT[32m 166[2mms[22m[39m
+ [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mEvents Management & Search[2m > [22mallows admin to create, update, add seats, and delete events while blocking non-admins[33m 558[2mms[22m[39m
+ [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mbooks tickets, decreases seats, computes total price, and cancels returning seats[33m 566[2mms[22m[39m
+ [32m✓[39m tests/api.test.ts[2m > [22mEvent Ticket Booking REST API[2m > [22mBooking & Cancellation Lifecycle[2m > [22mrejects booking past events[33m 399[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
 [2m      Tests [22m [1m[32m35 passed[39m[22m[90m (35)[39m
-[2m   Start at [22m 18:51:41
-[2m   Duration [22m 4.92s[2m (transform 219ms, setup 0ms, collect 1.20s, tests 3.35s, environment 1ms, prepare 452ms)[22m
+[2m   Start at [22m 19:22:11
+[2m   Duration [22m 7.11s[2m (transform 231ms, setup 0ms, collect 2.72s, tests 3.69s, environment 1ms, prepare 908ms)[22m
 
 
 === FRONTEND TEST SUITE ===
 
-[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Incubyte/encore/frontend[39m
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Incubyte/overture/frontend[39m
 
  [32m✓[39m src/test/event-media.test.ts[2m > [22mevent media resolution[2m > [22mprovides local category media assets[32m 3[2mms[22m[39m
- [32m✓[39m src/test/event-media.test.ts[2m > [22mevent media resolution[2m > [22mresolves known event codes to their editorial photo[32m 1[2mms[22m[39m
+ [32m✓[39m src/test/event-media.test.ts[2m > [22mevent media resolution[2m > [22mresolves known event codes to their editorial photo[32m 0[2mms[22m[39m
  [32m✓[39m src/test/event-media.test.ts[2m > [22mevent media resolution[2m > [22mgenerates deterministic SVG artwork for newly created events[32m 1[2mms[22m[39m
- [32m✓[39m src/test/app-routing.test.tsx[2m > [22mFrontend auth routes[2m > [22mrenders the unified sign in form on /login[32m 227[2mms[22m[39m
- [32m✓[39m src/test/app-routing.test.tsx[2m > [22mFrontend auth routes[2m > [22mrenders the registration form on /register[32m 34[2mms[22m[39m
- [32m✓[39m src/test/ticket-pass.test.tsx[2m > [22mTicketPassDialog[2m > [22mgenerates a deterministic 21x21 QR matrix[32m 9[2mms[22m[39m
- [32m✓[39m src/test/ticket-pass.test.tsx[2m > [22mTicketPassDialog[2m > [22mrenders booking pass details and QR code[33m 329[2mms[22m[39m
- [32m✓[39m src/test/components.test.tsx[2m > [22mEventCard component[2m > [22menables booking for upcoming events with seats and opens detail modal on title click[32m 260[2mms[22m[39m
- [32m✓[39m src/test/components.test.tsx[2m > [22mEventCard component[2m > [22mdisables Book button when event is sold out[32m 32[2mms[22m[39m
- [32m✓[39m src/test/components.test.tsx[2m > [22mEventCard component[2m > [22mdisables Book button when event has already started[32m 22[2mms[22m[39m
- [32m✓[39m src/test/components.test.tsx[2m > [22mBookDialog component[2m > [22mincrements and decrements ticket count and updates total price[32m 84[2mms[22m[39m
- [32m✓[39m src/test/components.test.tsx[2m > [22mEventFilters component[2m > [22mtriggers onChange when a category pill is clicked[32m 81[2mms[22m[39m
- [32m✓[39m src/test/components.test.tsx[2m > [22mEventCalendarView component[2m > [22mrenders events for their scheduled month and allows selecting a date[32m 122[2mms[22m[39m
+ [32m✓[39m src/test/app-routing.test.tsx[2m > [22mFrontend auth routes[2m > [22mrenders the unified sign in form on /login[32m 195[2mms[22m[39m
+ [32m✓[39m src/test/app-routing.test.tsx[2m > [22mFrontend auth routes[2m > [22mrenders the registration form on /register[32m 35[2mms[22m[39m
+ [32m✓[39m src/test/ticket-pass.test.tsx[2m > [22mTicketPassDialog[2m > [22mgenerates a deterministic 21x21 QR matrix[32m 8[2mms[22m[39m
+ [32m✓[39m src/test/ticket-pass.test.tsx[2m > [22mTicketPassDialog[2m > [22mrenders booking pass details and QR code[33m 308[2mms[22m[39m
+ [32m✓[39m src/test/components.test.tsx[2m > [22mEventCard component[2m > [22menables booking for upcoming events with seats and opens detail modal on title click[33m 367[2mms[22m[39m
+ [32m✓[39m src/test/components.test.tsx[2m > [22mEventCard component[2m > [22mdisables Book button when event is sold out[32m 41[2mms[22m[39m
+ [32m✓[39m src/test/components.test.tsx[2m > [22mEventCard component[2m > [22mdisables Book button when event has already started[32m 24[2mms[22m[39m
+ [32m✓[39m src/test/components.test.tsx[2m > [22mBookDialog component[2m > [22mincrements and decrements ticket count and updates total price[32m 97[2mms[22m[39m
+ [32m✓[39m src/test/components.test.tsx[2m > [22mEventFilters component[2m > [22mtriggers onChange when a category pill is clicked[32m 157[2mms[22m[39m
+ [32m✓[39m src/test/components.test.tsx[2m > [22mEventCalendarView component[2m > [22mrenders events for their scheduled month and allows selecting a date[32m 185[2mms[22m[39m
  [32m✓[39m src/test/components.test.tsx[2m > [22mCalendar & CSV utilities[2m > [22mbuilds a valid Google Calendar URL for a booking[32m 3[2mms[22m[39m
  [32m✓[39m src/test/components.test.tsx[2m > [22mCalendar & CSV utilities[2m > [22mbuilds a valid CSV inventory export[32m 1[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
 [2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
-[2m   Start at [22m 18:51:49
-[2m   Duration [22m 4.79s[2m (transform 499ms, setup 1.32s, collect 3.15s, tests 1.22s, environment 6.35s, prepare 1.14s)[22m
+[2m   Start at [22m 19:22:22
+[2m   Duration [22m 7.27s[2m (transform 706ms, setup 2.21s, collect 5.21s, tests 1.44s, environment 10.88s, prepare 1.65s)[22m
 
 

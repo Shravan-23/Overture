@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import type { DatabaseSync } from "node:sqlite";
+import type { DbClient } from "../db/database.js";
 import { DomainError } from "../domain/errors.js";
 import {
   assertCanCancel,
@@ -66,14 +66,11 @@ function mapBookingRow(row: BookingJoinRow): BookingDto {
 }
 
 export class BookingService {
-  constructor(private readonly db: DatabaseSync) {}
+  constructor(private readonly db: DbClient) {}
 
-  bookTickets(eventId: string, userId: string, ticketsInput: unknown): BookingDto {
-    this.db.exec("BEGIN IMMEDIATE");
-    try {
-      const event = this.db.prepare("SELECT * FROM events WHERE id = ?").get(eventId) as
-        | EventRecord
-        | undefined;
+  async bookTickets(eventId: string, userId: string, ticketsInput: unknown): Promise<BookingDto> {
+    return this.db.transaction(async (tx) => {
+      const event = await tx.get<EventRecord>("SELECT * FROM events WHERE id = ?", [eventId]);
       if (!event) {
         throw new DomainError("NOT_FOUND", "Event not found.", 404);
       }
@@ -87,18 +84,19 @@ export class BookingService {
       const bookingId = crypto.randomUUID();
       const bookedAt = new Date().toISOString();
 
-      this.db
-        .prepare("UPDATE events SET seats_available = seats_available - ? WHERE id = ?")
-        .run(tickets, eventId);
+      const updated = await tx.run(
+        "UPDATE events SET seats_available = seats_available - ? WHERE id = ? AND seats_available >= ?",
+        [tickets, eventId, tickets],
+      );
+      if (updated.changes === 0) {
+        throw new DomainError("NOT_ENOUGH_SEATS", "Not enough seats available.", 409);
+      }
 
-      this.db
-        .prepare(
-          `INSERT INTO bookings (id, user_id, event_id, tickets, total_price, booked_at, status)
-           VALUES (?, ?, ?, ?, ?, ?, 'confirmed')`,
-        )
-        .run(bookingId, userId, eventId, tickets, totalPrice, bookedAt);
-
-      this.db.exec("COMMIT");
+      await tx.run(
+        `INSERT INTO bookings (id, user_id, event_id, tickets, total_price, booked_at, status)
+         VALUES (?, ?, ?, ?, ?, ?, 'confirmed')`,
+        [bookingId, userId, eventId, tickets, totalPrice, bookedAt],
+      );
 
       return {
         id: bookingId,
@@ -116,15 +114,29 @@ export class BookingService {
           ticket_price: event.ticket_price,
         },
       };
-    } catch (err) {
-      this.db.exec("ROLLBACK");
-      throw err;
-    }
+    });
   }
 
-  listUserBookings(userId: string): BookingDto[] {
-    const rows = this.db
-      .prepare(
+  async listUserBookings(userId: string): Promise<BookingDto[]> {
+    const rows = await this.db.all<BookingJoinRow>(
+      `SELECT
+         b.id, b.user_id, b.event_id, b.tickets, b.total_price, b.booked_at, b.status,
+         e.id AS ev_id, e.event_code AS ev_code, e.name AS ev_name,
+         e.venue AS ev_venue, e.category AS ev_category,
+         e.starts_at AS ev_starts_at, e.ticket_price AS ev_ticket_price
+       FROM bookings b
+       LEFT JOIN events e ON e.id = b.event_id
+       WHERE b.user_id = ?
+       ORDER BY b.booked_at DESC`,
+      [userId],
+    );
+
+    return rows.map(mapBookingRow);
+  }
+
+  async cancelBooking(bookingId: string, userId: string): Promise<BookingDto> {
+    return this.db.transaction(async (tx) => {
+      const row = await tx.get<BookingJoinRow>(
         `SELECT
            b.id, b.user_id, b.event_id, b.tickets, b.total_price, b.booked_at, b.status,
            e.id AS ev_id, e.event_code AS ev_code, e.name AS ev_name,
@@ -132,29 +144,9 @@ export class BookingService {
            e.starts_at AS ev_starts_at, e.ticket_price AS ev_ticket_price
          FROM bookings b
          LEFT JOIN events e ON e.id = b.event_id
-         WHERE b.user_id = ?
-         ORDER BY b.booked_at DESC`,
-      )
-      .all(userId) as unknown as BookingJoinRow[];
-
-    return rows.map(mapBookingRow);
-  }
-
-  cancelBooking(bookingId: string, userId: string): BookingDto {
-    this.db.exec("BEGIN IMMEDIATE");
-    try {
-      const row = this.db
-        .prepare(
-          `SELECT
-             b.id, b.user_id, b.event_id, b.tickets, b.total_price, b.booked_at, b.status,
-             e.id AS ev_id, e.event_code AS ev_code, e.name AS ev_name,
-             e.venue AS ev_venue, e.category AS ev_category,
-             e.starts_at AS ev_starts_at, e.ticket_price AS ev_ticket_price
-           FROM bookings b
-           LEFT JOIN events e ON e.id = b.event_id
-           WHERE b.id = ?`,
-        )
-        .get(bookingId) as BookingJoinRow | undefined;
+         WHERE b.id = ?`,
+        [bookingId],
+      );
 
       if (!row || !row.ev_id) {
         throw new DomainError("NOT_FOUND", "Booking not found.", 404);
@@ -166,18 +158,13 @@ export class BookingService {
         userId,
       );
 
-      this.db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(bookingId);
-      this.db
-        .prepare("UPDATE events SET seats_available = seats_available + ? WHERE id = ?")
-        .run(row.tickets, row.event_id);
-
-      this.db.exec("COMMIT");
+      await tx.run("UPDATE bookings SET status = 'cancelled' WHERE id = ?", [bookingId]);
+      await tx.run("UPDATE events SET seats_available = seats_available + ? WHERE id = ?", [
+        row.tickets,
+        row.event_id,
+      ]);
 
       return mapBookingRow({ ...row, status: "cancelled" });
-    } catch (err) {
-      this.db.exec("ROLLBACK");
-      throw err;
-    }
+    });
   }
 }
-

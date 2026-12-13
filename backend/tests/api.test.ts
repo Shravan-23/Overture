@@ -4,25 +4,26 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { createApp } from "../src/app.js";
-import { closeDatabase, ensureDefaultAdmin, initDatabase } from "../src/db/database.js";
+import { ensureDefaultAdmin, initDatabase, type DbClient } from "../src/db/database.js";
 
 describe("Event Ticket Booking REST API", () => {
   let dbPath: string;
+  let db: DbClient;
   let app: ReturnType<typeof createApp>;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     dbPath = path.join(os.tmpdir(), `encore-test-${Date.now()}-${Math.random().toString(16).slice(2)}.db`);
-    const db = initDatabase(dbPath, { seed: false });
-    ensureDefaultAdmin(db, {
+    db = await initDatabase(dbPath, { seed: false, databaseUrl: "" });
+    await ensureDefaultAdmin(db, {
       name: "System Admin",
       email: "admin@example.com",
       password: "AdminPassword123!",
     });
-    app = createApp(db);
+    app = createApp(db, { serveStatic: false });
   });
 
-  afterEach(() => {
-    closeDatabase();
+  afterEach(async () => {
+    await db.close();
     for (const suffix of ["", "-wal", "-shm"]) {
       const target = `${dbPath}${suffix}`;
       if (fs.existsSync(target)) fs.unlinkSync(target);

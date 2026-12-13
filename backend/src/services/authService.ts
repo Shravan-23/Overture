@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
-import type { DatabaseSync } from "node:sqlite";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
+import type { DbClient } from "../db/database.js";
 import { DomainError, mapDatabaseError } from "../domain/errors.js";
 import { signAuthToken, type AuthenticatedUser } from "../middleware/auth.js";
 
@@ -25,7 +25,7 @@ interface UserRow {
 }
 
 export class AuthService {
-  constructor(private readonly db: DatabaseSync) {}
+  constructor(private readonly db: DbClient) {}
 
   async register(body: unknown): Promise<{ access_token: string; user: AuthenticatedUser }> {
     const parsed = registerSchema.safeParse(body);
@@ -41,11 +41,10 @@ export class AuthService {
 
     // Public registration always creates a standard member account; admins are provisioned separately.
     try {
-      this.db
-        .prepare(
-          "INSERT INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, 'user', ?)",
-        )
-        .run(id, name, email, passwordHash, now);
+      await this.db.run(
+        "INSERT INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, 'user', ?)",
+        [id, name, email, passwordHash, now],
+      );
 
       const user: AuthenticatedUser = { id, name, email, role: "user" };
       return { access_token: signAuthToken(user), user };
@@ -65,9 +64,10 @@ export class AuthService {
     }
 
     const { email, password } = parsed.data;
-    const row = this.db
-      .prepare("SELECT id, name, email, password_hash, role FROM users WHERE email = ?")
-      .get(email) as UserRow | undefined;
+    const row = await this.db.get<UserRow>(
+      "SELECT id, name, email, password_hash, role FROM users WHERE LOWER(email) = LOWER(?)",
+      [email],
+    );
 
     if (!row || !(await bcrypt.compare(password, row.password_hash))) {
       throw new DomainError("INVALID_CREDENTIALS", "Invalid email or password.", 401);
@@ -90,10 +90,11 @@ export class AuthService {
     return { access_token: signAuthToken(user), user };
   }
 
-  getMe(userId: string): AuthenticatedUser {
-    const row = this.db
-      .prepare("SELECT id, name, email, role FROM users WHERE id = ?")
-      .get(userId) as Omit<UserRow, "password_hash"> | undefined;
+  async getMe(userId: string): Promise<AuthenticatedUser> {
+    const row = await this.db.get<Omit<UserRow, "password_hash">>(
+      "SELECT id, name, email, role FROM users WHERE id = ?",
+      [userId],
+    );
 
     if (!row) {
       throw new DomainError("NOT_FOUND", "User not found.", 404);
@@ -101,4 +102,3 @@ export class AuthService {
     return row;
   }
 }
-
