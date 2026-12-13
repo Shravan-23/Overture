@@ -210,27 +210,30 @@ function HeroCarousel({ signedIn }: { signedIn: boolean }) {
     <section
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative isolate overflow-hidden bg-brand text-brand-foreground"
+      className="relative isolate flex h-[350px] flex-col justify-between overflow-hidden bg-brand text-brand-foreground sm:h-[370px]"
     >
       <img
+        key={slide.image}
         src={slide.image}
         alt={slide.title}
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_25%] transition-all duration-500"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_25%] transition-opacity duration-500"
       />
       <div className="event-cover-overlay absolute inset-0 -z-10" />
-      <div className="mx-auto flex min-h-[300px] max-w-7xl items-center justify-between gap-4 px-4 py-10 sm:px-6">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 items-center justify-between gap-4 px-4 pt-6 sm:px-6">
         <div className="max-w-xl">
           <p className="inline-flex items-center gap-2 rounded-full bg-black/35 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">
             <Sparkles className="h-3.5 w-3.5" /> {slide.badge}
           </p>
-          <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">
+          <h1 className="mt-3 line-clamp-2 text-3xl font-extrabold leading-tight sm:text-5xl">
             {slide.title}
             <span className="text-accent">.</span>
           </h1>
-          <p className="mt-2.5 text-sm font-semibold uppercase tracking-wide text-accent">
+          <p className="mt-2 truncate text-sm font-semibold uppercase tracking-wide text-accent">
             {slide.subtitle}
           </p>
-          <p className="mt-2 max-w-lg text-base leading-6 text-brand-muted">{slide.description}</p>
+          <p className="mt-2 line-clamp-2 max-w-lg text-base leading-6 text-brand-muted">
+            {slide.description}
+          </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             {!signedIn ? (
               <>
@@ -281,7 +284,7 @@ function HeroCarousel({ signedIn }: { signedIn: boolean }) {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 pb-4 sm:px-6">
+      <div className="mx-auto flex w-full max-w-7xl items-center gap-2 px-4 pb-5 sm:px-6">
         {HERO_SLIDES.map((s, i) => (
           <button
             key={s.title}
