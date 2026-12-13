@@ -51,7 +51,7 @@ export function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-accent">
               Events by Category
             </h3>
-            <ul className="mt-3 space-y-2 text-xs text-brand-muted">
+            <ul className="mt-3 space-y-2.5 text-sm text-brand-muted">
               <li>
                 <Link to="/?category=concert" className="hover:text-brand-foreground">
                   Live Concerts & Festivals
@@ -79,7 +79,7 @@ export function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-accent">
               Popular Cities
             </h3>
-            <ul className="mt-3 space-y-2 text-xs text-brand-muted">
+            <ul className="mt-3 space-y-2.5 text-sm text-brand-muted">
               <li>
                 <Link to="/?venue=Mumbai" className="hover:text-brand-foreground">
                   Events in Mumbai
@@ -107,7 +107,7 @@ export function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-accent">
               Your Account
             </h3>
-            <ul className="mt-3 space-y-2 text-xs text-brand-muted">
+            <ul className="mt-3 space-y-2.5 text-sm text-brand-muted">
               <li>
                 <Link to="/" className="hover:text-brand-foreground">
                   Discover Shows
@@ -135,7 +135,7 @@ export function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-accent">
               Platform Guarantee
             </h3>
-            <p className="mt-3 text-xs leading-5 text-brand-muted">
+            <p className="mt-3 text-sm leading-6 text-brand-muted">
               Overture is India&apos;s curated live-event ticketing platform for concerts, sports,
               theatre, and developer summits.
             </p>

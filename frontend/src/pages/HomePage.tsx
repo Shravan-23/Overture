@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -61,6 +61,16 @@ const HERO_SLIDES = [
     image: "/images/sports.jpg",
     ctaLink: "/?category=sports",
   },
+  {
+    badge: "LIVE ARENA TAPING",
+    title: "India's Got Latent Live",
+    subtitle: "IG Indoor Stadium, New Delhi · 21 Feb 2027",
+    description:
+      "Hosted by Samay Raina with celebrity guest judges, unfiltered talent acts, and live audience scoring.",
+    price: "₹1,499",
+    image: "/images/standup.jpg",
+    ctaLink: "/?category=theatre",
+  },
 ];
 
 const LANDING_HIGHLIGHTS = [
@@ -102,9 +112,9 @@ const LANDING_HIGHLIGHTS = [
   },
   {
     code: "THR-SAMAY-27",
-    title: "Samay Raina: Unfiltered Live",
+    title: "India's Got Latent Live — Samay Raina",
     category: "theatre" as EventCategory,
-    date: "20 Feb 2027",
+    date: "21 Feb 2027",
     city: "IG Indoor Stadium, New Delhi",
     price: "₹1,499",
     image: "/images/standup.jpg",
@@ -183,31 +193,44 @@ const PREMIERE_PICKS = [
 
 function HeroCarousel({ signedIn }: { signedIn: boolean }) {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const slide = HERO_SLIDES[index];
   const step = (delta: number) =>
     setIndex((prev) => (prev + delta + HERO_SLIDES.length) % HERO_SLIDES.length);
 
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [paused]);
+
   return (
-    <section className="relative isolate overflow-hidden bg-brand text-brand-foreground">
+    <section
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative isolate overflow-hidden bg-brand text-brand-foreground"
+    >
       <img
         src={slide.image}
         alt={slide.title}
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center transition-all duration-500"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_25%] transition-all duration-500"
       />
       <div className="event-cover-overlay absolute inset-0 -z-10" />
-      <div className="mx-auto flex min-h-[290px] max-w-7xl items-center justify-between gap-4 px-4 py-10 sm:px-6">
+      <div className="mx-auto flex min-h-[300px] max-w-7xl items-center justify-between gap-4 px-4 py-10 sm:px-6">
         <div className="max-w-xl">
-          <p className="inline-flex items-center gap-2 rounded-full bg-black/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent">
-            <Sparkles className="h-3 w-3" /> {slide.badge}
+          <p className="inline-flex items-center gap-2 rounded-full bg-black/35 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">
+            <Sparkles className="h-3.5 w-3.5" /> {slide.badge}
           </p>
           <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">
             {slide.title}
             <span className="text-accent">.</span>
           </h1>
-          <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-accent">
+          <p className="mt-2.5 text-sm font-semibold uppercase tracking-wide text-accent">
             {slide.subtitle}
           </p>
-          <p className="mt-2 max-w-md text-sm leading-6 text-brand-muted">{slide.description}</p>
+          <p className="mt-2 max-w-lg text-base leading-6 text-brand-muted">{slide.description}</p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             {!signedIn ? (
               <>
@@ -376,7 +399,7 @@ function CategoryBrowse() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 pb-2.5 pt-6 text-[11px] font-semibold text-white">
                         {item.date}
@@ -472,7 +495,7 @@ function CategoryBrowse() {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-4">

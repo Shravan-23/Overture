@@ -17,11 +17,11 @@ import { cn } from "@/lib/utils";
 import { LogoMark } from "./Logo";
 
 const subNavCls =
-  "inline-flex items-center gap-1.5 whitespace-nowrap py-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary";
+  "inline-flex items-center gap-1.5 whitespace-nowrap py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary";
 
 const activeAccountCls = ({ isActive }: { isActive: boolean }) =>
   cn(
-    "inline-flex items-center gap-1.5 whitespace-nowrap py-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary",
+    "inline-flex items-center gap-1.5 whitespace-nowrap py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary",
     isActive && "text-primary underline underline-offset-8",
   );
 
@@ -63,7 +63,7 @@ export function Header() {
           <Input
             aria-label="Global event search"
             placeholder="Search for concerts, IPL, comedy, venues…"
-            className="h-9 bg-background pl-9 text-xs shadow-none"
+            className="h-10 bg-background pl-9 text-sm shadow-none"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -75,7 +75,7 @@ export function Header() {
             <Select value={city} onValueChange={handleCityChange}>
               <SelectTrigger
                 aria-label="Select city"
-                className="h-8 w-[124px] border-none bg-transparent px-1.5 text-xs font-semibold shadow-none focus:ring-0"
+                className="h-9 w-[132px] border-none bg-transparent px-1.5 text-sm font-semibold shadow-none focus:ring-0"
               >
                 <SelectValue placeholder="All Cities" />
               </SelectTrigger>
@@ -91,8 +91,8 @@ export function Header() {
           {!ready ? null : session ? (
             <>
               <div className="hidden text-right lg:block">
-                <div className="text-xs font-bold leading-tight">{name}</div>
-                <div className="text-[11px] text-muted-foreground">
+                <div className="text-sm font-bold leading-tight">{name}</div>
+                <div className="text-xs text-muted-foreground">
                   {isAdmin ? "Administrator" : "Member"}
                 </div>
               </div>

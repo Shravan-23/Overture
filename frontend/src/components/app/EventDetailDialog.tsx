@@ -42,7 +42,7 @@ export function EventDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="overflow-hidden rounded-xl p-0 sm:max-w-lg">
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-brand">
-          <img src={media.url} alt={media.alt} className="h-full w-full object-cover" />
+          <img src={media.url} alt={media.alt} className="h-full w-full object-cover object-[50%_20%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <div className="absolute bottom-3 left-4 flex items-center gap-2">
             <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", meta.bg, meta.text)}>
@@ -59,7 +59,7 @@ export function EventDetailDialog({
             <DialogTitle className="text-2xl font-extrabold leading-tight">
               {event.name}
             </DialogTitle>
-            <DialogDescription className="pt-1 text-sm leading-6 text-foreground/80">
+            <DialogDescription className="pt-1 text-base leading-6 text-foreground/85">
               {event.description || "Live event experience hosted on Encore."}
             </DialogDescription>
           </DialogHeader>

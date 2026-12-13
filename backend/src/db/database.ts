@@ -55,13 +55,13 @@ const SEED_EVENTS = [
   {
     id: "41ea5d9a-7e52-4802-985d-aba0c09f0078",
     event_code: "THR-SAMAY-27",
-    name: "Samay Raina: Unfiltered Live",
+    name: "India's Got Latent Live — Samay Raina",
     venue: "IG Indoor Stadium, New Delhi",
     category: "theatre",
     starts_at: "2027-02-20T19:30:00.000Z",
     ticket_price: 1499,
     seats_available: 16,
-    description: "Brand-new arena stand-up comedy special packed with rapid-fire crowd work and sharp storytelling.",
+    description: "Live arena taping of India's Got Latent hosted by Samay Raina with celebrity guest judges, unfiltered talent acts, and live audience scoring.",
   },
   {
     id: "fa1b8d66-5c25-480d-ade9-546bbd31ca49",

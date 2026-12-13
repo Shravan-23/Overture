@@ -33,7 +33,7 @@ export function EventCard({ event }: { event: EventDto }) {
           src={media.url}
           alt={media.alt}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-image-shade/10" />
         <div className="absolute left-4 top-4 min-w-12 rounded-md bg-card px-2.5 py-2 text-center shadow-sm">
@@ -71,18 +71,20 @@ export function EventCard({ event }: { event: EventDto }) {
             {event.name}
           </button>
         </h3>
-        <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-5 text-muted-foreground">
+        <p className="mt-1 line-clamp-2 min-h-11 text-sm leading-5 text-muted-foreground">
           {event.description}
         </p>
-        <ul className="mt-4 space-y-2 text-xs text-muted-foreground">
+        <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
           <li className="flex min-w-0 items-center gap-2">
-            <MapPin className="h-3.5 w-3.5 shrink-0" />
+            <MapPin className="h-4 w-4 shrink-0 text-primary" />
             <span className="truncate">{event.venue}</span>
           </li>
           <li className="flex items-center gap-2">
-            <Clock className="h-3.5 w-3.5 shrink-0" />
+            <Clock className="h-4 w-4 shrink-0 text-primary" />
             {formatTime(event.starts_at)}
-            <span className="ml-auto text-xs">{event.seats_available} seats left</span>
+            <span className="ml-auto text-xs font-semibold text-foreground">
+              {event.seats_available} seats left
+            </span>
           </li>
         </ul>
         <div
